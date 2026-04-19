@@ -1,0 +1,19 @@
+{
+  "target": "nmap.org",
+  "scan_id": "67ae9959-47f9-47b9-bb82-e556e0822596",
+  "started_at": "2026-02-20T22:42:55.996540",
+  "finished_at": "2026-02-20T22:55:48.013669",
+  "subdomains_input_count": 1,
+  "endpoints_total_tested": 4750,
+  "found_count": 2,
+  "results": [
+    {
+      "url": "https://nmap.org/changelog",
+      "status": 200
+    },
+    {
+      "url": "https://nmap.org/site",
+      "status": 200
+    }
+  ]
+}

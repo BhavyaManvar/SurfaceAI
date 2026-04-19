@@ -1,0 +1,51 @@
+{
+  "scan_id": "b50b62c0-f59a-4cc6-abbb-1e5a3ddc07e5",
+  "target": "kerala.owasp.org",
+  "findings": [
+    {
+      "endpoint": "https://kerala.owasp.org/humans.txt",
+      "status": 200,
+      "finding": "Metadata File Exposed"
+    },
+    {
+      "endpoint": "https://kerala.owasp.org/sitemap.xml",
+      "status": 200,
+      "finding": "Sitemap Exposed"
+    },
+    {
+      "endpoint": "https://kerala.owasp.org/sitemap.xml",
+      "status": 200,
+      "finding": "Sitemap Exposed"
+    },
+    {
+      "endpoint": "https://kerala.owasp.org/.gitignore",
+      "status": 200,
+      "finding": "Source/Config Exposure"
+    },
+    {
+      "endpoint": "https://kerala.owasp.org/LICENSE",
+      "status": 200,
+      "finding": "License Exposed"
+    },
+    {
+      "endpoint": "https://kerala.owasp.org/Makefile",
+      "status": 200,
+      "finding": "Build Script Exposure"
+    },
+    {
+      "endpoint": "https://kerala.owasp.org/robots.txt",
+      "status": 200,
+      "finding": "Robots File Exposed"
+    },
+    {
+      "endpoint": "https://kerala.owasp.org/secret",
+      "status": 200,
+      "finding": "Secret Page Exposed"
+    },
+    {
+      "endpoint": "https://kerala.owasp.org/hidden",
+      "status": 200,
+      "finding": "Hidden Endpoint Accessible"
+    }
+  ]
+}

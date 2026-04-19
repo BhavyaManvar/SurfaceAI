@@ -1,0 +1,23 @@
+{
+  "target": "www.charusat.ac.in",
+  "scan_id": "f41d73ce-8783-43c9-8c5c-c52b97a743ce",
+  "started_at": "2026-02-20T22:41:37.367422",
+  "finished_at": "2026-02-20T22:42:17.162266",
+  "subdomains_input_count": 1,
+  "endpoints_total_tested": 4750,
+  "found_count": 3,
+  "results": [
+    {
+      "url": "https://www.charusat.ac.in/about",
+      "status": 200
+    },
+    {
+      "url": "https://www.charusat.ac.in/index",
+      "status": 200
+    },
+    {
+      "url": "https://www.charusat.ac.in/entertainment",
+      "status": 200
+    }
+  ]
+}

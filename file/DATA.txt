@@ -1,0 +1,1079 @@
+ID | METHOD | PATH | RESPONSE_CHECKS | FINDING | EVIDENCE_TEMPLATE
+001 | GET | /.git/HEAD | status==200 && body_contains("ref: refs/heads/") | Exposed Git Repository | /.git/HEAD readable: {SNIP}
+002 | GET | /.git/config | status==200 && body_contains("[core]") | Exposed Git Repository | /.git/config contains [core]
+003 | GET | /.git/index | status==200 && body_magic("DIRC") | Exposed Git Repository | /.git/index magic DIRC
+004 | GET | /.git/packed-refs | status==200 && body_contains("refs/") | Exposed Git Repository | packed-refs contains refs
+005 | GET | /.git/refs/heads/main | status==200 && body_regex("^[0-9a-f]{40}") | Exposed Git Repository | refs/heads/main has commit hash
+006 | GET | /.git/refs/heads/master | status==200 && body_regex("^[0-9a-f]{40}") | Exposed Git Repository | refs/heads/master has commit hash
+007 | GET | /.git/logs/HEAD | status==200 && body_contains("commit") | Exposed Git Repository | logs/HEAD contains commit history
+008 | GET | /.git/objects/ | status==200 && body_contains("Index of") | Exposed Git Repository | /objects directory listing enabled
+009 | GET | /.git/ | status==200 && body_contains("Index of") | Exposed Git Repository | /.git directory listing enabled
+010 | GET | /.gitignore | status==200 && body_len>10 | Source/Config Exposure | .gitignore accessible
+011 | GET | /.gitmodules | status==200 && body_contains("[submodule") | Source/Config Exposure | .gitmodules accessible
+012 | GET | /.github/workflows/ | status==200 && body_contains("Index of") | CI/CD Exposure | Workflows directory listed
+013 | GET | /.gitlab-ci.yml | status==200 && body_contains("stages:") | CI/CD Exposure | GitLab CI config accessible
+014 | GET | /_git/ | status==200 && body_contains("Azure DevOps") | Repo Portal Exposure | Azure DevOps repo portal exposed
+015 | GET | /scm/ | status==200 && (body_contains("Git") || body_contains("Repository")) | Repo Portal Exposure | SCM interface reachable
+016 | GET | /repo/ | status==200 && (body_contains("Browse") || body_contains("Repository")) | Repo Portal Exposure | Repo browse page detected
+017 | GET | /source/ | status==200 && body_contains("Index of") | Source Exposure | Source directory listing enabled
+018 | GET | /src/ | status==200 && body_contains("Index of") | Source Exposure | /src directory listing enabled
+019 | GET | /app/.git/HEAD | status==200 && body_contains("ref: refs/heads/") | Exposed Git Repository | nested .git/HEAD readable
+020 | GET | /public/.git/HEAD | status==200 && body_contains("ref: refs/heads/") | Exposed Git Repository | public nested .git/HEAD readable
+
+021 | GET | /.env | status==200 && body_regex("(DB_|DATABASE_|SECRET|API_KEY|PASSWORD)") | Exposed Environment File | .env contains secret-like keys
+022 | GET | /.env.local | status==200 && body_regex("(SECRET|API_KEY|PASSWORD)") | Exposed Environment File | .env.local contains secret-like keys
+023 | GET | /.env.dev | status==200 && body_regex("(SECRET|API_KEY|PASSWORD)") | Exposed Environment File | .env.dev contains secret-like keys
+024 | GET | /.env.development | status==200 && body_regex("(SECRET|API_KEY|PASSWORD)") | Exposed Environment File | .env.development contains secret-like keys
+025 | GET | /.env.prod | status==200 && body_regex("(SECRET|API_KEY|PASSWORD)") | Exposed Environment File | .env.prod contains secret-like keys
+026 | GET | /.env.production | status==200 && body_regex("(SECRET|API_KEY|PASSWORD)") | Exposed Environment File | .env.production contains secret-like keys
+027 | GET | /.env.staging | status==200 && body_regex("(SECRET|API_KEY|PASSWORD)") | Exposed Environment File | .env.staging contains secret-like keys
+028 | GET | /.env.example | status==200 && body_contains("=") | Environment Template Exposure | .env.example accessible
+029 | GET | /config.php | status==200 && body_regex("(db_|DB_|password|mysqli|pdo)") | Config File Exposure | config.php includes DB config patterns
+030 | GET | /wp-config.php | status==200 && body_regex("(DB_NAME|DB_USER|DB_PASSWORD)") | WordPress Config Exposure | wp-config.php leaked
+031 | GET | /settings.php | status==200 && body_regex("(database|password|secret)") | Config File Exposure | settings.php contains config patterns
+032 | GET | /configuration.php | status==200 && body_regex("(public\\s\\$password|db)") | Joomla Config Exposure | configuration.php leaked
+033 | GET | /appsettings.json | status==200 && body_regex("(ConnectionStrings|Password|Secret)") | App Config Exposure | appsettings.json leaked
+034 | GET | /appsettings.Development.json | status==200 && body_regex("(ConnectionStrings|Password|Secret)") | App Config Exposure | dev appsettings leaked
+035 | GET | /web.config | status==200 && body_contains("<configuration") | Web Config Exposure | web.config accessible
+036 | GET | /config.yml | status==200 && body_regex("(password|secret|token)") | Config File Exposure | config.yml contains secret-like keys
+037 | GET | /config.yaml | status==200 && body_regex("(password|secret|token)") | Config File Exposure | config.yaml contains secret-like keys
+038 | GET | /settings.json | status==200 && body_regex("(token|secret|apikey|password)") | Config File Exposure | settings.json contains secrets
+039 | GET | /secrets.yml | status==200 && body_regex("(secret|token|apikey|password)") | Secrets File Exposure | secrets.yml accessible
+040 | GET | /credentials.json | status==200 && body_regex("(client_secret|private_key)") | Credentials Exposure | credentials.json contains client_secret/private_key
+041 | GET | /id_rsa | status==200 && body_contains("BEGIN OPENSSH PRIVATE KEY") | Private Key Exposure | id_rsa leaked
+042 | GET | /id_ed25519 | status==200 && body_contains("BEGIN OPENSSH PRIVATE KEY") | Private Key Exposure | id_ed25519 leaked
+043 | GET | /keys/ | status==200 && body_contains("Index of") | Sensitive Directory Listing | keys directory listed
+044 | GET | /secrets/ | status==200 && body_contains("Index of") | Sensitive Directory Listing | secrets directory listed
+045 | GET | /conf/ | status==200 && body_contains("Index of") | Sensitive Directory Listing | conf directory listed
+
+046 | GET | /openapi.json | status==200 && json_has_key("openapi") | OpenAPI Spec Exposed | openapi.json contains 'openapi'
+047 | GET | /swagger.json | status==200 && (json_has_key("swagger") || json_has_key("openapi")) | API Spec Exposed | swagger.json identifies spec
+048 | GET | /openapi.yaml | status==200 && body_regex("^openapi:\\s*3\\.") | OpenAPI Spec Exposed | openapi.yaml declares OpenAPI 3.x
+049 | GET | /swagger.yaml | status==200 && body_regex("^swagger:\\s*['\"]?2\\.0") | Swagger Spec Exposed | swagger.yaml declares Swagger 2.0
+050 | GET | /api-docs | status==200 && (body_contains("swagger") || body_contains("openapi")) | API Docs Exposed | /api-docs contains spec markers
+051 | GET | /api-docs/ | status==200 && (body_contains("swagger") || body_contains("openapi")) | API Docs Exposed | /api-docs/ contains spec markers
+052 | GET | /api/docs | status==200 && (body_contains("Swagger UI") || body_contains("ReDoc")) | API Docs UI Exposed | /api/docs UI detected
+053 | GET | /api/docs/ | status==200 && (body_contains("Swagger UI") || body_contains("ReDoc")) | API Docs UI Exposed | /api/docs/ UI detected
+054 | GET | /swagger-ui | status==200 && body_contains("Swagger UI") | Swagger UI Exposed | Swagger UI page detected
+055 | GET | /swagger-ui/ | status==200 && body_contains("Swagger UI") | Swagger UI Exposed | Swagger UI directory reachable
+056 | GET | /swagger-ui.html | status==200 && body_contains("Swagger UI") | Swagger UI Exposed | swagger-ui.html page detected
+057 | GET | /swagger/index.html | status==200 && body_contains("Swagger UI") | Swagger UI Exposed | swagger index page detected
+058 | GET | /swagger/ | status==200 && (body_contains("Swagger UI") || body_contains("Index of")) | Swagger Endpoint Exposed | swagger directory reachable
+059 | GET | /docs | status==200 && (body_contains("Swagger UI") || body_contains("ReDoc") || body_contains("openapi")) | API Documentation Exposed | docs page indicates API docs
+060 | GET | /docs/ | status==200 && (body_contains("Swagger UI") || body_contains("ReDoc") || body_contains("openapi")) | API Documentation Exposed | docs/ indicates API docs
+061 | GET | /redoc | status==200 && body_contains("ReDoc") | ReDoc UI Exposed | ReDoc UI detected
+062 | GET | /redoc/ | status==200 && body_contains("ReDoc") | ReDoc UI Exposed | ReDoc directory reachable
+063 | GET | /swagger/v1/swagger.json | status==200 && json_has_key("swagger") | Swagger Spec Exposed | swagger v1 spec accessible
+064 | GET | /v1/swagger.json | status==200 && json_has_key("swagger") | Swagger Spec Exposed | v1 swagger.json accessible
+065 | GET | /v1/openapi.json | status==200 && json_has_key("openapi") | OpenAPI Spec Exposed | v1 openapi.json accessible
+066 | GET | /api/openapi.json | status==200 && json_has_key("openapi") | OpenAPI Spec Exposed | api openapi.json accessible
+067 | GET | /api/swagger.json | status==200 && (json_has_key("swagger") || json_has_key("openapi")) | API Spec Exposed | api swagger.json accessible
+068 | GET | /api-docs/swagger.json | status==200 && (json_has_key("swagger") || json_has_key("openapi")) | API Spec Exposed | nested swagger.json accessible
+069 | GET | /api-docs/openapi.json | status==200 && json_has_key("openapi") | OpenAPI Spec Exposed | nested openapi.json accessible
+070 | GET | /openapi | status==200 && (body_contains("openapi") || body_contains("Swagger UI")) | API Docs Exposed | /openapi indicates docs
+071 | GET | /openapi/ | status==200 && (body_contains("openapi") || body_contains("Swagger UI")) | API Docs Exposed | /openapi/ indicates docs
+072 | GET | /swagger-ui/index.html | status==200 && body_contains("Swagger UI") | Swagger UI Exposed | swagger-ui index reachable
+073 | GET | /docs/swagger.json | status==200 && (json_has_key("swagger") || json_has_key("openapi")) | API Spec Exposed | docs swagger.json accessible
+074 | GET | /docs/openapi.json | status==200 && json_has_key("openapi") | OpenAPI Spec Exposed | docs openapi.json accessible
+075 | GET | /swagger-resources | status==200 && body_contains("swagger") | Swagger Resources Exposed | swagger-resources reachable
+076 | GET | /swagger-resources/ | status==200 && body_contains("swagger") | Swagger Resources Exposed | swagger-resources directory reachable
+077 | GET | /swagger-resources/configuration/ui | status==200 && body_contains("swagger") | Swagger Config Exposed | swagger UI config accessible
+078 | GET | /swagger-resources/configuration/security | status==200 && body_contains("swagger") | Swagger Config Exposed | swagger security config accessible
+079 | GET | /v2/api-docs | status==200 && (json_has_key("swagger") || body_contains("\"swagger\"")) | Swagger v2 Spec Exposed | /v2/api-docs returns swagger spec
+080 | GET | /v3/api-docs | status==200 && (json_has_key("openapi") || body_contains("\"openapi\"")) | OpenAPI v3 Spec Exposed | /v3/api-docs returns openapi spec
+081 | GET | /v3/api-docs/swagger-config | status==200 && body_contains("urls") | OpenAPI Config Exposed | swagger-config lists doc URLs
+082 | GET | /api/v2/api-docs | status==200 && (body_contains("\"swagger\"") || json_has_key("swagger")) | Swagger Spec Exposed | api/v2 spec accessible
+083 | GET | /api/v3/api-docs | status==200 && (body_contains("\"openapi\"") || json_has_key("openapi")) | OpenAPI Spec Exposed | api/v3 spec accessible
+084 | GET | /swagger-ui/swagger-initializer.js | status==200 && body_contains("SwaggerUIBundle") | Swagger UI Asset Exposed | initializer JS confirms Swagger UI
+085 | GET | /docs/swagger-ui.css | status==200 && body_contains("swagger") | Swagger UI Asset Exposed | swagger ui css accessible
+086 | GET | /api/explorer | status==200 && (body_contains("Swagger") || body_contains("OpenAPI") || body_contains("ReDoc")) | API Explorer Exposed | API explorer detected
+087 | GET | /explorer | status==200 && (body_contains("Swagger") || body_contains("OpenAPI") || body_contains("ReDoc")) | API Explorer Exposed | explorer detected
+088 | GET | /documentation | status==200 && (body_contains("Swagger") || body_contains("OpenAPI") || body_contains("ReDoc")) | API Documentation Exposed | documentation detected
+089 | GET | /docs/api | status==200 && (body_contains("Swagger") || body_contains("OpenAPI")) | API Documentation Exposed | docs/api detected
+090 | GET | /docs/api/ | status==200 && (body_contains("Swagger") || body_contains("OpenAPI")) | API Documentation Exposed | docs/api/ detected
+
+091 | POST | /graphql | status==200 && json_path_exists("data.__schema") | GraphQL Introspection Enabled | __schema returned (introspection)
+092 | POST | /graphql/ | status==200 && json_path_exists("data.__schema") | GraphQL Introspection Enabled | __schema returned (introspection)
+093 | POST | /api/graphql | status==200 && json_path_exists("data.__schema") | GraphQL Introspection Enabled | __schema returned
+094 | POST | /api/graphql/ | status==200 && json_path_exists("data.__schema") | GraphQL Introspection Enabled | __schema returned
+095 | POST | /gql | status==200 && json_path_exists("data.__schema") | GraphQL Introspection Enabled | __schema returned
+096 | POST | /gql/ | status==200 && json_path_exists("data.__schema") | GraphQL Introspection Enabled | __schema returned
+097 | GET | /graphiql | status==200 && body_contains("GraphiQL") | GraphiQL UI Exposed | GraphiQL UI detected
+098 | GET | /graphiql/ | status==200 && body_contains("GraphiQL") | GraphiQL UI Exposed | GraphiQL UI detected
+099 | GET | /playground | status==200 && (body_contains("GraphQL Playground") || body_contains("playground")) | GraphQL Playground Exposed | Playground UI detected
+100 | GET | /playground/ | status==200 && (body_contains("GraphQL Playground") || body_contains("playground")) | GraphQL Playground Exposed | Playground UI detected
+101 | GET | /graphql-playground | status==200 && body_contains("GraphQL Playground") | GraphQL Playground Exposed | Playground UI detected
+102 | GET | /graphql-playground/ | status==200 && body_contains("GraphQL Playground") | GraphQL Playground Exposed | Playground UI detected
+103 | POST | /graphql | status==200 && json_has_key("errors") && body_contains("introspection") | GraphQL Signal Detected | Errors mention introspection
+104 | POST | /graphql | status==400 && json_has_key("errors") && body_contains("GraphQL") | GraphQL Endpoint Detected | GraphQL-like error response
+105 | POST | /api/graphql | status==400 && json_has_key("errors") && body_contains("GraphQL") | GraphQL Endpoint Detected | GraphQL-like error response
+106 | POST | /graphql | status==200 && json_path_exists("data.__type") | GraphQL Introspection Enabled | __type returned (introspection)
+107 | POST | /api/graphql | status==200 && json_path_exists("data.__type") | GraphQL Introspection Enabled | __type returned
+108 | GET | /graphql | status==200 && body_contains("GraphQL") && body_contains("query") | GraphQL UI/Info Page | GraphQL page content hints
+109 | GET | /api/graphql | status==200 && body_contains("GraphQL") && body_contains("query") | GraphQL UI/Info Page | GraphQL page content hints
+110 | GET | /graphql/schema | status==200 && (body_contains("__schema") || body_contains("type Query")) | GraphQL Schema Exposure | schema-like content returned
+
+111 | GET | /uploads/ | status==200 && body_contains("Index of /") && body_contains("Parent Directory") | Directory Listing Enabled | Index listing detected
+112 | GET | /upload/ | status==200 && body_contains("Index of /") && body_contains("Parent Directory") | Directory Listing Enabled | Index listing detected
+113 | GET | /files/ | status==200 && body_contains("Index of /") && body_contains("Parent Directory") | Directory Listing Enabled | Index listing detected
+114 | GET | /file/ | status==200 && body_contains("Index of /") && body_contains("Parent Directory") | Directory Listing Enabled | Index listing detected
+115 | GET | /static/ | status==200 && body_contains("Index of /") && body_contains("Parent Directory") | Directory Listing Enabled | Index listing detected
+116 | GET | /assets/ | status==200 && body_contains("Index of /") && body_contains("Parent Directory") | Directory Listing Enabled | Index listing detected
+117 | GET | /media/ | status==200 && body_contains("Index of /") && body_contains("Parent Directory") | Directory Listing Enabled | Index listing detected
+118 | GET | /content/ | status==200 && body_contains("Index of /") && body_contains("Parent Directory") | Directory Listing Enabled | Index listing detected
+119 | GET | /public/ | status==200 && body_contains("Index of /") && body_contains("Parent Directory") | Directory Listing Enabled | Index listing detected
+120 | GET | /private/ | status==200 && body_contains("Index of /") && body_contains("Parent Directory") | Directory Listing Enabled | Index listing detected
+121 | GET | /downloads/ | status==200 && body_contains("Index of /") && body_contains("Parent Directory") | Directory Listing Enabled | Index listing detected
+122 | GET | /download/ | status==200 && body_contains("Index of /") && body_contains("Parent Directory") | Directory Listing Enabled | Index listing detected
+123 | GET | /backup/ | status==200 && body_contains("Index of /") && body_contains("Parent Directory") | Directory Listing Enabled | Index listing detected
+124 | GET | /backups/ | status==200 && body_contains("Index of /") && body_contains("Parent Directory") | Directory Listing Enabled | Index listing detected
+125 | GET | /tmp/ | status==200 && body_contains("Index of /") && body_contains("Parent Directory") | Directory Listing Enabled | Index listing detected
+126 | GET | /temp/ | status==200 && body_contains("Index of /") && body_contains("Parent Directory") | Directory Listing Enabled | Index listing detected
+127 | GET | /old/ | status==200 && body_contains("Index of /") && body_contains("Parent Directory") | Directory Listing Enabled | Index listing detected
+128 | GET | /archive/ | status==200 && body_contains("Index of /") && body_contains("Parent Directory") | Directory Listing Enabled | Index listing detected
+129 | GET | /archives/ | status==200 && body_contains("Index of /") && body_contains("Parent Directory") | Directory Listing Enabled | Index listing detected
+130 | GET | /dump/ | status==200 && body_contains("Index of /") && body_contains("Parent Directory") | Directory Listing Enabled | Index listing detected
+131 | GET | /dumps/ | status==200 && body_contains("Index of /") && body_contains("Parent Directory") | Directory Listing Enabled | Index listing detected
+132 | GET | /logs/ | status==200 && body_contains("Index of /") && body_contains("Parent Directory") | Directory Listing Enabled | Index listing detected
+133 | GET | /log/ | status==200 && body_contains("Index of /") && body_contains("Parent Directory") | Directory Listing Enabled | Index listing detected
+134 | GET | /data/ | status==200 && body_contains("Index of /") && body_contains("Parent Directory") | Directory Listing Enabled | Index listing detected
+135 | GET | /db/ | status==200 && body_contains("Index of /") && body_contains("Parent Directory") | Directory Listing Enabled | Index listing detected
+136 | GET | /storage/ | status==200 && body_contains("Index of /") && body_contains("Parent Directory") | Directory Listing Enabled | Index listing detected
+137 | GET | /var/ | status==200 && body_contains("Index of /") && body_contains("Parent Directory") | Directory Listing Enabled | Index listing detected
+138 | GET | /home/ | status==200 && body_contains("Index of /") && body_contains("Parent Directory") | Directory Listing Enabled | Index listing detected
+139 | GET | /app/ | status==200 && body_contains("Index of /") && body_contains("Parent Directory") | Directory Listing Enabled | Index listing detected
+140 | GET | /src/ | status==200 && body_contains("Index of /") && body_contains("Parent Directory") | Directory Listing Enabled | Index listing detected
+
+141 | GET | /backup.zip | status==200 && (header_contains("Content-Type","zip") || body_magic("PK")) | Backup File Downloadable | zip confirmed via CT/magic
+142 | GET | /backups.zip | status==200 && (header_contains("Content-Type","zip") || body_magic("PK")) | Backup File Downloadable | zip confirmed via CT/magic
+143 | GET | /site.zip | status==200 && (header_contains("Content-Type","zip") || body_magic("PK")) | Backup File Downloadable | zip confirmed
+144 | GET | /www.zip | status==200 && (header_contains("Content-Type","zip") || body_magic("PK")) | Backup File Downloadable | zip confirmed
+145 | GET | /web.zip | status==200 && (header_contains("Content-Type","zip") || body_magic("PK")) | Backup File Downloadable | zip confirmed
+146 | GET | /public.zip | status==200 && (header_contains("Content-Type","zip") || body_magic("PK")) | Backup File Downloadable | zip confirmed
+147 | GET | /static.zip | status==200 && (header_contains("Content-Type","zip") || body_magic("PK")) | Backup File Downloadable | zip confirmed
+148 | GET | /assets.zip | status==200 && (header_contains("Content-Type","zip") || body_magic("PK")) | Backup File Downloadable | zip confirmed
+149 | GET | /src.zip | status==200 && (header_contains("Content-Type","zip") || body_magic("PK")) | Backup File Downloadable | zip confirmed
+150 | GET | /source.zip | status==200 && (header_contains("Content-Type","zip") || body_magic("PK")) | Backup File Downloadable | zip confirmed
+151 | GET | /config.zip | status==200 && (header_contains("Content-Type","zip") || body_magic("PK")) | Backup/Config Archive Exposed | config zip confirmed
+152 | GET | /conf.zip | status==200 && (header_contains("Content-Type","zip") || body_magic("PK")) | Backup/Config Archive Exposed | conf zip confirmed
+153 | GET | /backup.tar | status==200 && (header_contains("Content-Type","tar") || body_contains("ustar")) | Backup Archive Downloadable | tar signature hints
+154 | GET | /backup.tar.gz | status==200 && (header_contains("Content-Type","gzip") || body_magic_hex("1f8b")) | Backup Archive Downloadable | gz confirmed
+155 | GET | /backup.tgz | status==200 && (header_contains("Content-Type","gzip") || body_magic_hex("1f8b")) | Backup Archive Downloadable | tgz confirmed
+156 | GET | /site.tar.gz | status==200 && (header_contains("Content-Type","gzip") || body_magic_hex("1f8b")) | Backup Archive Downloadable | site tar.gz confirmed
+157 | GET | /www.tar.gz | status==200 && (header_contains("Content-Type","gzip") || body_magic_hex("1f8b")) | Backup Archive Downloadable | www tar.gz confirmed
+158 | GET | /web.tar.gz | status==200 && (header_contains("Content-Type","gzip") || body_magic_hex("1f8b")) | Backup Archive Downloadable | web tar.gz confirmed
+159 | GET | /config.tar.gz | status==200 && (header_contains("Content-Type","gzip") || body_magic_hex("1f8b")) | Config Archive Exposed | config tar.gz confirmed
+160 | GET | /configs.tar.gz | status==200 && (header_contains("Content-Type","gzip") || body_magic_hex("1f8b")) | Config Archive Exposed | configs tar.gz confirmed
+161 | GET | /conf.tar.gz | status==200 && (header_contains("Content-Type","gzip") || body_magic_hex("1f8b")) | Config Archive Exposed | conf tar.gz confirmed
+162 | GET | /backup.rar | status==200 && body_magic_hex("52617221") | Backup File Downloadable | RAR magic confirmed
+163 | GET | /backup.7z | status==200 && body_magic_hex("377abcaf271c") | Backup File Downloadable | 7z magic confirmed
+164 | GET | /db.sql | status==200 && (body_contains("CREATE TABLE") || body_contains("INSERT INTO")) | Database Dump Exposed | SQL keywords detected
+165 | GET | /dump.sql | status==200 && (body_contains("CREATE TABLE") || body_contains("INSERT INTO")) | Database Dump Exposed | SQL keywords detected
+166 | GET | /database.sql | status==200 && (body_contains("CREATE TABLE") || body_contains("INSERT INTO")) | Database Dump Exposed | SQL keywords detected
+167 | GET | /backup.sql | status==200 && (body_contains("CREATE TABLE") || body_contains("INSERT INTO")) | Database Dump Exposed | SQL keywords detected
+168 | GET | /db_backup.sql | status==200 && (body_contains("CREATE TABLE") || body_contains("INSERT INTO")) | Database Dump Exposed | SQL keywords detected
+169 | GET | /dump.sql.gz | status==200 && (header_contains("Content-Type","gzip") || body_magic_hex("1f8b")) | Compressed DB Dump Exposed | gzip magic confirmed
+170 | GET | /database.sql.gz | status==200 && (header_contains("Content-Type","gzip") || body_magic_hex("1f8b")) | Compressed DB Dump Exposed | gzip magic confirmed
+171 | GET | /backup.sql.gz | status==200 && (header_contains("Content-Type","gzip") || body_magic_hex("1f8b")) | Compressed DB Dump Exposed | gzip magic confirmed
+172 | GET | /db.sqlite | status==200 && body_magic("SQLite format 3") | Database File Exposed | sqlite magic confirmed
+173 | GET | /database.sqlite | status==200 && body_magic("SQLite format 3") | Database File Exposed | sqlite magic confirmed
+174 | GET | /db.sqlite3 | status==200 && body_magic("SQLite format 3") | Database File Exposed | sqlite magic confirmed
+175 | GET | /database.db | status==200 && body_magic("SQLite format 3") | Database File Exposed | sqlite magic confirmed
+176 | GET | /dump.rdb | status==200 && (body_magic_hex("52454449") || header_contains("Content-Type","octet-stream")) | Data Dump Exposed | possible redis dump signature
+177 | GET | /backup.bak | status==200 && body_len>50 | Backup File Exposed | .bak accessible (verify content)
+178 | GET | /config.bak | status==200 && body_len>50 | Backup File Exposed | config.bak accessible
+179 | GET | /index.php~ | status==200 && body_contains("<?php") | Backup Source Exposed | editor backup file accessible
+180 | GET | /index.html~ | status==200 && body_contains("<html") | Backup File Exposed | editor backup file accessible
+181 | GET | /wp-config.php.bak | status==200 && body_contains("DB_PASSWORD") | WP Config Backup Exposed | wp-config backup leaked
+182 | GET | /settings.py | status==200 && body_contains("SECRET_KEY") | Django Settings Exposed | SECRET_KEY pattern found
+183 | GET | /local_settings.py | status==200 && body_regex("(SECRET_KEY|DATABASES)") | Django Settings Exposed | settings include secrets
+184 | GET | /config/settings.yml | status==200 && body_regex("(password|secret|token)") | Settings Exposure | settings.yml contains secrets
+185 | GET | /config/settings.yaml | status==200 && body_regex("(password|secret|token)") | Settings Exposure | settings.yaml contains secrets
+186 | GET | /config/.env | status==200 && body_regex("(SECRET|API_KEY|PASSWORD)") | Env Exposure | nested .env contains secrets
+187 | GET | /docker-compose.yml | status==200 && body_contains("services:") | Infrastructure Exposure | docker-compose leaked
+188 | GET | /Dockerfile | status==200 && body_contains("FROM ") | Infrastructure Exposure | Dockerfile leaked
+189 | GET | /.dockerignore | status==200 && body_len>5 | Build Config Exposure | .dockerignore leaked
+190 | GET | /kustomization.yaml | status==200 && body_contains("resources:") | Kubernetes Config Exposure | kustomization leaked
+191 | GET | /deployment.yaml | status==200 && body_contains("apiVersion:") | Kubernetes Config Exposure | deployment manifest leaked
+192 | GET | /values.yaml | status==200 && body_regex("(password|secret|token)") | Helm Values Exposure | values.yaml contains secrets
+193 | GET | /helm/values.yaml | status==200 && body_regex("(password|secret|token)") | Helm Values Exposure | helm values leaked
+194 | GET | /config.json | status==200 && body_regex("(auths|token|password)") | Config Exposure | config.json contains auth patterns
+195 | GET | /composer.json | status==200 && body_contains("\"require\"") | Dependency Info Exposure | composer.json accessible
+196 | GET | /package.json | status==200 && body_contains("\"dependencies\"") | Dependency Info Exposure | package.json accessible
+197 | GET | /yarn.lock | status==200 && body_contains("resolved") | Dependency Info Exposure | yarn.lock accessible
+198 | GET | /pnpm-lock.yaml | status==200 && body_contains("lockfileVersion") | Dependency Info Exposure | pnpm lock accessible
+199 | GET | /Gemfile | status==200 && body_contains("source") | Dependency Info Exposure | Gemfile accessible
+200 | GET | /requirements.txt | status==200 && body_contains("==") | Dependency Info Exposure | requirements.txt accessible
+
+201 | GET | /actuator | status==200 && body_contains("actuator") | Spring Actuator Exposed | actuator endpoint reachable
+202 | GET | /actuator/health | status==200 && (body_contains("UP") || json_has_key("status")) | Health Endpoint Exposed | health reports status
+203 | GET | /actuator/env | status==200 && body_contains("propertySources") | Env Info Exposure | actuator env data exposed
+204 | GET | /actuator/configprops | status==200 && body_contains("properties") | Config Props Exposure | actuator config props exposed
+205 | GET | /metrics | status==200 && (body_contains("# HELP") || body_contains("process_")) | Metrics Exposed | prometheus-like metrics visible
+206 | GET | /prometheus | status==200 && (body_contains("# HELP") || body_contains("process_")) | Metrics Exposed | prometheus endpoint visible
+207 | GET | /debug/vars | status==200 && body_contains("\"memstats\"") | Debug Info Exposure | Go expvar exposed
+208 | GET | /debug/pprof | status==200 && body_contains("pprof") | Profiling Exposed | pprof index exposed
+209 | GET | /debug/pprof/ | status==200 && body_contains("pprof") | Profiling Exposed | pprof directory exposed
+210 | GET | /server-status | status==200 && body_contains("Apache Server Status") | Server Status Exposed | Apache mod_status page
+211 | GET | /nginx_status | status==200 && (body_contains("Active connections") || body_contains("server accepts handled requests")) | Server Status Exposed | Nginx status page
+212 | GET | /phpinfo.php | status==200 && body_contains("phpinfo()") | PHP Info Exposed | phpinfo output detected
+213 | GET | /info.php | status==200 && body_contains("phpinfo()") | PHP Info Exposed | phpinfo output detected
+214 | GET | /status | status==200 && (body_contains("OK") || json_has_key("status")) | Status Endpoint Exposed | status response present
+215 | GET | /healthz | status==200 && (body_contains("ok") || json_has_key("status")) | Health Endpoint Exposed | healthz indicates OK
+216 | GET | /readyz | status==200 && (body_contains("ok") || json_has_key("status")) | Readiness Endpoint Exposed | readiness indicates OK
+217 | GET | /livez | status==200 && (body_contains("ok") || json_has_key("status")) | Liveness Endpoint Exposed | liveness indicates OK
+218 | GET | /version | status==200 && (body_regex("\\d+\\.\\d+\\.\\d+") || json_has_key("version")) | Version Info Exposed | version revealed
+219 | GET | /info | status==200 && (json_has_key("build") || body_contains("build")) | Build Info Exposed | build info response
+220 | GET | /debug | status==200 && (body_contains("debug") || body_contains("trace")) | Debug Endpoint Exposed | debug page detected
+221 | GET | /admin | status==200 && (body_contains("login") || body_contains("admin")) | Admin Surface Detected | admin page reachable (needs auth check)
+222 | GET | /admin/ | status==200 && (body_contains("login") || body_contains("admin")) | Admin Surface Detected | admin directory reachable
+223 | GET | /admin/login | status==200 && body_contains("password") | Admin Login Page | login form detected
+224 | GET | /dashboard | status==200 && (body_contains("Dashboard") || body_contains("Sign out")) | Admin/Panel Surface | dashboard reachable
+225 | GET | /console | status==200 && (body_contains("Console") || body_contains("login")) | Console Surface Detected | console page reachable
+226 | GET | /manage | status==200 && (body_contains("Manage") || body_contains("login")) | Management Surface Detected | manage page reachable
+227 | GET | /management | status==200 && (body_contains("management") || body_contains("login")) | Management Surface Detected | management page reachable
+228 | GET | /cp | status==200 && (body_contains("Control Panel") || body_contains("login")) | Control Panel Surface | cp reachable
+229 | GET | /controlpanel | status==200 && (body_contains("Control Panel") || body_contains("login")) | Control Panel Surface | controlpanel reachable
+230 | GET | /panel | status==200 && (body_contains("Panel") || body_contains("login")) | Panel Surface Detected | panel reachable
+231 | GET | /adminpanel | status==200 && (body_contains("admin") || body_contains("login")) | Admin Panel Surface | adminpanel reachable
+232 | GET | /wp-admin | status==200 && (body_contains("WordPress") || body_contains("wp-login")) | WordPress Admin Surface | wp-admin reachable
+233 | GET | /wp-login.php | status==200 && body_contains("WordPress") | WordPress Login Surface | wp-login reachable
+234 | GET | /wp-json | status==200 && (json_has_key("name") || body_contains("routes")) | WordPress REST API Exposed | wp-json indicates REST API
+235 | GET | /xmlrpc.php | status in (200,405) && body_contains("XML-RPC") | WordPress XML-RPC Surface | xmlrpc surface detected
+236 | GET | /api | status==200 && (body_contains("api") || json_valid()) | API Surface Detected | /api returns content/json
+237 | GET | /api/ | status==200 && (body_contains("api") || json_valid()) | API Surface Detected | /api/ returns content/json
+238 | GET | /api/v1 | status==200 && (json_valid() || body_contains("v1")) | API Surface Detected | api v1 reachable
+239 | GET | /api/v2 | status==200 && (json_valid() || body_contains("v2")) | API Surface Detected | api v2 reachable
+240 | GET | /auth | status==200 && (body_contains("login") || body_contains("oauth")) | Auth Surface Detected | auth page reachable
+241 | GET | /oauth | status==200 && (body_contains("oauth") || body_contains("authorize")) | OAuth Surface Detected | oauth endpoint reachable
+242 | GET | /oauth2 | status==200 && (body_contains("oauth") || body_contains("authorize")) | OAuth Surface Detected | oauth2 endpoint reachable
+243 | GET | /sso | status==200 && (body_contains("SSO") || body_contains("SAML") || body_contains("OIDC")) | SSO Surface Detected | SSO page detected
+244 | GET | /saml | status==200 && body_contains("SAML") | SAML Surface Detected | SAML page detected
+245 | GET | /oidc | status==200 && body_contains("openid") | OIDC Surface Detected | OIDC hints detected
+246 | GET | /callback | status==200 && (body_contains("callback") || body_contains("code=")) | Auth Callback Surface | callback endpoint reachable
+247 | GET | /login | status==200 && body_contains("password") | Login Page Detected | login form detected
+248 | GET | /signin | status==200 && body_contains("password") | Login Page Detected | signin form detected
+249 | GET | /sign-in | status==200 && body_contains("password") | Login Page Detected | sign-in form detected
+250 | GET | /logout | status in (200,302) && (header_contains("Location","login") || body_contains("logout")) | Logout Endpoint Detected | logout behavior observed
+
+251 | GET | /.well-known/security.txt | status==200 && body_regex("Contact:|Encryption:|Acknowledgments:") | Security Policy Exposed | security.txt present: {SNIP}
+252 | GET | /security.txt | status==200 && body_regex("Contact:|Encryption:|Acknowledgments:") | Security Policy Exposed | security.txt present: {SNIP}
+253 | GET | /.well-known/change-password | status==200 && (header_contains("Content-Type","text/html") || header_contains("Content-Type","text/plain")) | Change Password Endpoint | change-password well-known present
+254 | GET | /.well-known/openid-configuration | status==200 && json_has_key("issuer") && json_has_key("authorization_endpoint") | OIDC Config Exposed | OIDC metadata exposed
+255 | GET | /.well-known/jwks.json | status==200 && json_has_key("keys") | JWKS Exposed | jwks.json returns keys
+256 | GET | /.well-known/apple-app-site-association | status==200 && (json_has_key("applinks") || body_contains("applinks")) | Apple App Links Exposed | AASA present
+257 | GET | /.well-known/assetlinks.json | status==200 && json_valid() | Android Asset Links Exposed | assetlinks.json present
+258 | GET | /.well-known/ai-plugin.json | status==200 && json_has_key("schema_version") | AI Plugin Manifest Exposed | ai-plugin.json detected
+259 | GET | /.well-known/discord | status==200 && body_len>10 | Well-known Resource Exposed | unexpected well-known file present
+260 | GET | /.well-known/ | status==200 && body_contains("Index of") && body_contains("Parent Directory") | Directory Listing Enabled | .well-known directory listing
+
+261 | GET | /manifest.json | status==200 && json_has_key("name") && json_has_key("icons") | PWA Manifest Exposed | manifest.json present
+262 | GET | /site.webmanifest | status==200 && json_has_key("name") | PWA Manifest Exposed | site.webmanifest present
+263 | GET | /service-worker.js | status==200 && body_contains("self.addEventListener") | Service Worker Exposed | service-worker.js accessible
+264 | GET | /sw.js | status==200 && body_contains("self.addEventListener") | Service Worker Exposed | sw.js accessible
+265 | GET | /robots.txt | status==200 && body_contains("Disallow:") && body_len>10 | Robots File Exposed | robots has rules: {SNIP}
+266 | GET | /sitemap.xml | status==200 && body_contains("<urlset") | Sitemap Exposed | sitemap urlset present
+267 | GET | /sitemap-index.xml | status==200 && body_contains("<sitemapindex") | Sitemap Index Exposed | sitemapindex present
+268 | GET | /humans.txt | status==200 && body_len>10 | Metadata File Exposed | humans.txt present
+269 | GET | /ads.txt | status==200 && body_len>10 | Ads Metadata Exposed | ads.txt present
+270 | GET | /app-ads.txt | status==200 && body_len>10 | Ads Metadata Exposed | app-ads.txt present
+
+271 | GET | /_next/static/ | status==200 && body_contains("Index of") && body_contains("Parent Directory") | Next.js Static Listing | _next/static directory listing
+272 | GET | /_next/ | status==200 && body_contains("Index of") && body_contains("Parent Directory") | Next.js Directory Listing | _next directory listing
+273 | GET | /_next/webpack-hmr | status==200 && body_contains("event:") | Next.js HMR Exposed | webpack-hmr endpoint active
+274 | GET | /_next/data/ | status==200 && body_contains("Index of") | Next.js Data Listing | _next/data directory listed
+275 | GET | /_next/data/build-manifest.json | status==200 && json_valid() | Build Metadata Exposed | build-manifest.json accessible
+276 | GET | /_next/static/chunks/pages/_app.js | status==200 && body_contains("webpack") | Frontend Bundle Exposed | Next.js chunk accessible
+277 | GET | /_next/static/chunks/ | status==200 && body_contains("Index of") | Next.js Chunks Listing | chunks directory listed
+278 | GET | /_nuxt/ | status==200 && body_contains("Index of") && body_contains("Parent Directory") | Nuxt Directory Listing | _nuxt directory listing
+279 | GET | /_nuxt/builds/meta.json | status==200 && json_valid() | Nuxt Build Metadata Exposed | meta.json accessible
+280 | GET | /_nuxt/assets/ | status==200 && body_contains("Index of") | Nuxt Assets Listing | _nuxt/assets listed
+
+281 | GET | /assets/manifest.json | status==200 && json_valid() | Asset Manifest Exposed | asset manifest present
+282 | GET | /asset-manifest.json | status==200 && json_has_key("files") | CRA Asset Manifest Exposed | asset-manifest contains files
+283 | GET | /manifest.webmanifest | status==200 && json_valid() | PWA Manifest Exposed | manifest.webmanifest present
+284 | GET | /runtime~main.js | status==200 && body_contains("webpack") | Webpack Runtime Exposed | runtime bundle accessible
+285 | GET | /main.js.map | status==200 && body_contains("\"sources\"") && body_contains("\"mappings\"") | Source Map Exposed | sourcemap available
+286 | GET | /app.js.map | status==200 && body_contains("\"sources\"") && body_contains("\"mappings\"") | Source Map Exposed | sourcemap available
+287 | GET | /static/js/main.js.map | status==200 && body_contains("\"sources\"") | Source Map Exposed | main.js.map accessible
+288 | GET | /static/js/bundle.js.map | status==200 && body_contains("\"sources\"") | Source Map Exposed | bundle sourcemap accessible
+289 | GET | /static/js/vendor.js.map | status==200 && body_contains("\"sources\"") | Source Map Exposed | vendor sourcemap accessible
+290 | GET | /assets/app.js.map | status==200 && body_contains("\"sources\"") | Source Map Exposed | assets app sourcemap accessible
+
+291 | GET | /vite.svg | status==200 && body_contains("<svg") | Vite Default Asset Exposed | vite.svg present (stack hint)
+292 | GET | /@vite/client | status==200 && body_contains("vite") | Vite Dev Client Exposed | @vite/client reachable (dev mode)
+293 | GET | /@react-refresh | status==200 && body_contains("refresh") | React Refresh Exposed | react-refresh endpoint reachable
+294 | GET | /__vite_ping | status==200 && body_len<200 | Vite Dev Ping Exposed | __vite_ping reachable
+295 | GET | /sockjs-node | status==200 && (body_contains("Welcome") || body_contains("sockjs")) | Dev WebSocket Endpoint Exposed | sockjs-node reachable
+296 | GET | /webpack-dev-server | status==200 && body_contains("webpack") | Webpack Dev Server Exposed | webpack-dev-server endpoint
+297 | GET | /__webpack_hmr | status==200 && body_contains("event:") | Webpack HMR Exposed | HMR stream active
+298 | GET | /react-devtools | status==200 && body_contains("react") | Devtools Surface | react-devtools endpoint present
+299 | GET | /__parcel_source_root | status==200 && body_contains("parcel") | Parcel Dev Surface | parcel source root accessible
+300 | GET | /__snowpack__/hmr.js | status==200 && body_contains("snowpack") | Snowpack Dev Surface | snowpack HMR script accessible
+
+301 | GET | /api | status==200 && (json_valid() || header_contains("Content-Type","application/json")) | API Root Exposed | /api returns json
+302 | GET | /api/health | status==200 && (json_has_key("status") || body_contains("ok")) | API Health Exposed | api health indicates OK
+303 | GET | /api/status | status==200 && (json_has_key("status") || body_contains("ok")) | API Status Exposed | api status visible
+304 | GET | /api/version | status==200 && (json_has_key("version") || body_regex("\\d+\\.\\d+\\.\\d+")) | API Version Exposed | version returned
+305 | GET | /api/docs | status==200 && (body_contains("Swagger") || body_contains("OpenAPI") || body_contains("ReDoc")) | API Docs UI Exposed | api docs UI detected
+306 | GET | /api/openapi | status==200 && (json_has_key("openapi") || body_contains("\"openapi\"")) | OpenAPI Spec Exposed | api/openapi returns spec
+307 | GET | /api/openapi.json | status==200 && json_has_key("openapi") | OpenAPI Spec Exposed | api openapi.json returns spec
+308 | GET | /api/swagger.json | status==200 && (json_has_key("swagger") || json_has_key("openapi")) | API Spec Exposed | swagger/openapi returned
+309 | GET | /api/graphql | status==200 && (body_contains("GraphiQL") || body_contains("GraphQL")) | GraphQL Surface | api/graphql reachable
+310 | POST | /api/graphql | status==200 && json_path_exists("data.__schema") | GraphQL Introspection Enabled | schema returned
+
+311 | GET | /api/admin | status==200 && (body_contains("admin") || json_valid()) | Admin API Surface | admin API reachable
+312 | GET | /admin/api | status==200 && (json_valid() || body_contains("admin")) | Admin API Surface | /admin/api reachable
+313 | GET | /internal | status==200 && (body_contains("internal") || json_valid()) | Internal Surface Exposed | internal endpoint reachable
+314 | GET | /internal/ | status==200 && (body_contains("internal") || json_valid()) | Internal Surface Exposed | internal/ endpoint reachable
+315 | GET | /debug/config | status==200 && body_regex("(secret|token|apikey|password)") | Debug Config Exposure | debug config contains secret-like data
+316 | GET | /debug/env | status==200 && body_regex("(SECRET|TOKEN|API_KEY|PASSWORD)") | Debug Env Exposure | debug env reveals secret-like keys
+317 | GET | /debug/health | status==200 && (json_has_key("status") || body_contains("UP")) | Debug Health Exposed | debug health endpoint
+318 | GET | /debug/routes | status==200 && (body_contains("GET") || body_contains("POST")) | Route Listing Exposed | routes listing detected
+319 | GET | /api/routes | status==200 && (body_contains("GET") || body_contains("POST")) | Route Listing Exposed | api routes listing
+320 | GET | /routes | status==200 && (body_contains("GET") || body_contains("POST")) | Route Listing Exposed | routes page detected
+
+321 | GET | /swagger-ui/index.html | status==200 && body_contains("Swagger UI") | Swagger UI Exposed | swagger ui index
+322 | GET | /redoc/index.html | status==200 && body_contains("ReDoc") | ReDoc UI Exposed | redoc index
+323 | GET | /openapi | status==200 && (body_contains("openapi") || body_contains("Swagger")) | API Docs Exposed | openapi page detected
+324 | GET | /api-reference | status==200 && (body_contains("OpenAPI") || body_contains("Swagger")) | API Reference Exposed | api-reference detected
+325 | GET | /reference | status==200 && (body_contains("API") || body_contains("OpenAPI")) | API Reference Exposed | reference page detected
+326 | GET | /rapidoc | status==200 && body_contains("rapidoc") | RapiDoc UI Exposed | rapidoc UI detected
+327 | GET | /rapidoc/ | status==200 && body_contains("rapidoc") | RapiDoc UI Exposed | rapidoc directory detected
+328 | GET | /openapi/ui | status==200 && (body_contains("Swagger") || body_contains("ReDoc")) | API Docs UI Exposed | openapi UI detected
+329 | GET | /openapi/ui/ | status==200 && (body_contains("Swagger") || body_contains("ReDoc")) | API Docs UI Exposed | openapi UI directory
+330 | GET | /schema | status==200 && (json_has_key("openapi") || body_contains("__schema") || body_contains("type Query")) | Schema Endpoint Exposed | schema-like response
+
+331 | GET | /adminer.php | status==200 && body_contains("Adminer") | DB Admin UI Exposed | Adminer detected
+332 | GET | /phpmyadmin/ | status==200 && (body_contains("phpMyAdmin") || body_contains("pma")) | DB Admin UI Exposed | phpMyAdmin detected
+333 | GET | /pma/ | status==200 && body_contains("phpMyAdmin") | DB Admin UI Exposed | pma alias detected
+334 | GET | /pgadmin/ | status==200 && body_contains("pgAdmin") | DB Admin UI Exposed | pgAdmin detected
+335 | GET | /mongo-express/ | status==200 && body_contains("mongo-express") | DB Admin UI Exposed | mongo-express detected
+336 | GET | /admin/sql | status==200 && body_contains("SQL") | DB Admin Surface | sql admin surface detected
+337 | GET | /database/ | status==200 && body_contains("Database") | DB Admin Surface | database UI surface detected
+338 | GET | /db/ | status==200 && body_contains("Index of") | Directory Listing Enabled | db directory listing
+339 | GET | /_profiler/ | status==200 && body_contains("Profiler") | Debug Profiler Exposed | profiler UI detected
+340 | GET | /__debug__/ | status==200 && body_contains("debug") | Debug UI Exposed | debug UI detected
+
+341 | GET | /api/.env | status==200 && body_regex("(SECRET|API_KEY|PASSWORD)") | Exposed Environment File | /api/.env leaked
+342 | GET | /public/.env | status==200 && body_regex("(SECRET|API_KEY|PASSWORD)") | Exposed Environment File | public/.env leaked
+343 | GET | /config/.env | status==200 && body_regex("(SECRET|API_KEY|PASSWORD)") | Exposed Environment File | config/.env leaked
+344 | GET | /server/.env | status==200 && body_regex("(SECRET|API_KEY|PASSWORD)") | Exposed Environment File | server/.env leaked
+345 | GET | /.env.backup | status==200 && body_regex("(SECRET|API_KEY|PASSWORD)") | Exposed Environment File | .env.backup leaked
+346 | GET | /.env.save | status==200 && body_regex("(SECRET|API_KEY|PASSWORD)") | Exposed Environment File | .env.save leaked
+347 | GET | /.env.bak | status==200 && body_regex("(SECRET|API_KEY|PASSWORD)") | Exposed Environment File | .env.bak leaked
+348 | GET | /.env.old | status==200 && body_regex("(SECRET|API_KEY|PASSWORD)") | Exposed Environment File | .env.old leaked
+349 | GET | /.env~ | status==200 && body_regex("(SECRET|API_KEY|PASSWORD)") | Exposed Environment File | editor backup .env leaked
+350 | GET | /.env.txt | status==200 && body_regex("(SECRET|API_KEY|PASSWORD)") | Exposed Environment File | .env.txt leaked
+
+351 | GET | /config.js | status==200 && body_regex("(apiKey|client_secret|token|secret)") | Client Config Exposure | config.js contains secret-like keys
+352 | GET | /env.js | status==200 && body_regex("(apiKey|token|secret|supabase|firebase)") | Client Env Exposure | env.js reveals env/config
+353 | GET | /runtime-config.js | status==200 && body_regex("(apiKey|token|secret|endpoint)") | Runtime Config Exposure | runtime-config reveals endpoints/keys
+354 | GET | /config.json | status==200 && body_regex("(apiKey|token|secret|endpoint)") | Client Config Exposure | config.json includes secrets/endpoints
+355 | GET | /public/config.json | status==200 && body_regex("(apiKey|token|secret|endpoint)") | Client Config Exposure | public config.json leaked
+356 | GET | /settings.js | status==200 && body_regex("(apiKey|token|secret)") | Client Config Exposure | settings.js contains secret-like keys
+357 | GET | /settings.json | status==200 && body_regex("(apiKey|token|secret)") | Client Config Exposure | settings.json contains secret-like keys
+358 | GET | /config/runtime.json | status==200 && body_regex("(apiKey|token|secret|endpoint)") | Runtime Config Exposure | runtime.json reveals config
+359 | GET | /_config | status==200 && body_regex("(apiKey|token|secret)") | Config Endpoint Exposed | _config returns secret-like content
+360 | GET | /config/ | status==200 && body_contains("Index of") | Directory Listing Enabled | config directory listed
+
+361 | GET | /firebase.json | status==200 && body_contains("hosting") | Firebase Config Exposure | firebase.json accessible
+362 | GET | /.firebaserc | status==200 && body_contains("projects") | Firebase Project Exposure | .firebaserc reveals project mapping
+363 | GET | /supabase/config.toml | status==200 && body_contains("supabase") | Supabase Config Exposure | config.toml accessible
+364 | GET | /vercel.json | status==200 && body_contains("rewrites") | Deployment Config Exposure | vercel.json accessible
+365 | GET | /netlify.toml | status==200 && body_contains("[build]") | Deployment Config Exposure | netlify.toml accessible
+366 | GET | /render.yaml | status==200 && body_contains("services:") | Deployment Config Exposure | render.yaml accessible
+367 | GET | /fly.toml | status==200 && body_contains("app") | Deployment Config Exposure | fly.toml accessible
+368 | GET | /railway.json | status==200 && body_contains("deploy") | Deployment Config Exposure | railway.json accessible
+369 | GET | /wrangler.toml | status==200 && body_contains("name") | Cloudflare Worker Config Exposure | wrangler.toml accessible
+370 | GET | /cloudbuild.yaml | status==200 && body_contains("steps:") | CI/CD Config Exposure | cloudbuild.yaml accessible
+
+371 | GET | /kube/config | status==200 && body_contains("apiVersion") | Kubernetes Config Exposure | kube config-like content
+372 | GET | /kubernetes.yml | status==200 && body_contains("apiVersion:") | Kubernetes Manifest Exposure | kubernetes manifest leaked
+373 | GET | /k8s.yaml | status==200 && body_contains("apiVersion:") | Kubernetes Manifest Exposure | k8s.yaml leaked
+374 | GET | /helmfile.yaml | status==200 && body_contains("releases:") | Helmfile Exposure | helmfile leaked
+375 | GET | /charts/ | status==200 && body_contains("Index of") | Helm Charts Listing | charts directory listing
+376 | GET | /docker-compose.override.yml | status==200 && body_contains("services:") | Docker Compose Exposure | override file leaked
+377 | GET | /compose.yaml | status==200 && body_contains("services:") | Docker Compose Exposure | compose.yaml leaked
+378 | GET | /compose.yml | status==200 && body_contains("services:") | Docker Compose Exposure | compose.yml leaked
+379 | GET | /.github/ | status==200 && body_contains("Index of") | Directory Listing Enabled | .github directory listed
+380 | GET | /.github/workflows/ci.yml | status==200 && body_contains("jobs:") | CI Workflow Exposure | GitHub Actions workflow leaked
+
+381 | GET | /ci.yml | status==200 && body_contains("stages:") | CI Config Exposure | ci.yml leaked
+382 | GET | /.circleci/config.yml | status==200 && body_contains("version:") | CI Config Exposure | CircleCI config leaked
+383 | GET | /Jenkinsfile | status==200 && body_contains("pipeline") | CI Pipeline Exposure | Jenkinsfile leaked
+384 | GET | /.travis.yml | status==200 && body_contains("language:") | CI Config Exposure | Travis config leaked
+385 | GET | /bitbucket-pipelines.yml | status==200 && body_contains("pipelines:") | CI Config Exposure | Bitbucket pipelines leaked
+386 | GET | /azure-pipelines.yml | status==200 && body_contains("trigger:") | CI Config Exposure | Azure pipeline leaked
+387 | GET | /pipeline.yml | status==200 && body_contains("stages:") | CI Config Exposure | pipeline.yml leaked
+388 | GET | /buildspec.yml | status==200 && body_contains("phases:") | CI Config Exposure | AWS buildspec leaked
+389 | GET | /Makefile | status==200 && body_contains(":") && body_len>20 | Build Script Exposure | Makefile accessible
+390 | GET | /README.md | status==200 && body_contains("#") && body_len>20 | Documentation Exposed | README.md accessible
+
+391 | GET | /changelog.md | status==200 && body_contains("##") | Documentation Exposed | changelog accessible
+392 | GET | /CHANGELOG.md | status==200 && body_contains("##") | Documentation Exposed | CHANGELOG accessible
+393 | GET | /LICENSE | status==200 && body_len>50 | License Exposed | LICENSE accessible
+394 | GET | /package-lock.json | status==200 && body_contains("\"dependencies\"") | Dependency Lock Exposure | package-lock accessible
+395 | GET | /composer.lock | status==200 && body_contains("\"packages\"") | Dependency Lock Exposure | composer.lock accessible
+396 | GET | /pipfile.lock | status==200 && body_contains("\"default\"") | Dependency Lock Exposure | pipfile.lock accessible
+397 | GET | /go.mod | status==200 && body_contains("module ") | Dependency Info Exposure | go.mod accessible
+398 | GET | /go.sum | status==200 && body_contains("h1:") | Dependency Info Exposure | go.sum accessible
+399 | GET | /Cargo.toml | status==200 && body_contains("[package]") | Dependency Info Exposure | Cargo.toml accessible
+400 | GET | /Cargo.lock | status==200 && body_contains("[[package]]") | Dependency Info Exposure | Cargo.lock accessible
+
+401 | GET | /error | status==200 && body_contains("stack trace") | Debug Error Page | error page shows stack trace
+402 | GET | /500 | status==200 && body_contains("stack trace") | Debug Error Page | 500 page shows stack trace
+403 | GET | /debug/error | status==200 && body_contains("Traceback") | Debug Error Page | traceback exposed
+404 | GET | /__error | status==200 && body_contains("Traceback") | Debug Error Page | traceback exposed
+405 | GET | /_debugbar | status==200 && body_contains("Debugbar") | Debug Toolbar Exposed | debugbar detected
+406 | GET | /_debugbar/open | status==200 && body_contains("Debugbar") | Debug Toolbar Exposed | debugbar open endpoint
+407 | GET | /_debugbar/assets/stylesheets | status==200 && body_contains("debugbar") | Debug Toolbar Exposed | debugbar assets reachable
+408 | GET | /_debugbar/assets/javascript | status==200 && body_contains("debugbar") | Debug Toolbar Exposed | debugbar assets reachable
+409 | GET | /__clockwork | status==200 && body_contains("Clockwork") | Debug Tool Exposed | clockwork detected
+410 | GET | /__clockwork/ | status==200 && body_contains("Clockwork") | Debug Tool Exposed | clockwork directory detected
+
+411 | GET | /_profiler/phpinfo | status==200 && body_contains("phpinfo()") | PHP Info Exposed | profiler phpinfo
+412 | GET | /_profiler/open | status==200 && body_contains("Profiler") | Profiler Exposed | profiler open endpoint
+413 | GET | /_profiler/latest | status==200 && body_contains("Profiler") | Profiler Exposed | profiler latest endpoint
+414 | GET | /debugbar | status==200 && body_contains("Debugbar") | Debug Toolbar Exposed | debugbar path
+415 | GET | /laravel.log | status==200 && body_contains("[") && body_contains("local.ERROR") | Log File Exposed | laravel log content detected
+416 | GET | /storage/logs/laravel.log | status==200 && body_contains("laravel") && body_contains("ERROR") | Log File Exposed | storage logs exposed
+417 | GET | /logs/app.log | status==200 && body_regex("ERROR|WARN|Exception") | Log File Exposed | app.log contains errors
+418 | GET | /logs/error.log | status==200 && body_regex("ERROR|Exception") | Log File Exposed | error.log exposed
+419 | GET | /log.txt | status==200 && body_regex("ERROR|Exception") | Log File Exposed | log.txt exposed
+420 | GET | /debug.log | status==200 && body_regex("ERROR|Exception|Traceback") | Log File Exposed | debug.log exposed
+
+421 | GET | /api/.git/HEAD | status==200 && body_contains("ref: refs/heads/") | Exposed Git Repository | /api/.git/HEAD readable
+422 | GET | /static/.git/HEAD | status==200 && body_contains("ref: refs/heads/") | Exposed Git Repository | /static/.git/HEAD readable
+423 | GET | /assets/.git/HEAD | status==200 && body_contains("ref: refs/heads/") | Exposed Git Repository | /assets/.git/HEAD readable
+424 | GET | /public/.git/HEAD | status==200 && body_contains("ref: refs/heads/") | Exposed Git Repository | /public/.git/HEAD readable
+425 | GET | /frontend/.git/HEAD | status==200 && body_contains("ref: refs/heads/") | Exposed Git Repository | /frontend/.git/HEAD readable
+426 | GET | /backend/.git/HEAD | status==200 && body_contains("ref: refs/heads/") | Exposed Git Repository | /backend/.git/HEAD readable
+427 | GET | /app/.env | status==200 && body_regex("(SECRET|API_KEY|PASSWORD)") | Exposed Environment File | /app/.env leaked
+428 | GET | /server/.env | status==200 && body_regex("(SECRET|API_KEY|PASSWORD)") | Exposed Environment File | /server/.env leaked
+429 | GET | /backend/.env | status==200 && body_regex("(SECRET|API_KEY|PASSWORD)") | Exposed Environment File | /backend/.env leaked
+430 | GET | /frontend/.env | status==200 && body_regex("(SECRET|API_KEY|PASSWORD)") | Exposed Environment File | /frontend/.env leaked
+
+431 | GET | /config.production.json | status==200 && body_regex("(token|secret|apikey|password)") | Config Exposure | production config leaked
+432 | GET | /config.development.json | status==200 && body_regex("(token|secret|apikey|password)") | Config Exposure | development config leaked
+433 | GET | /env.production.js | status==200 && body_regex("(token|secret|apikey|password)") | Client Env Exposure | env production js leaked
+434 | GET | /env.development.js | status==200 && body_regex("(token|secret|apikey|password)") | Client Env Exposure | env development js leaked
+435 | GET | /runtime-env.js | status==200 && body_regex("(token|secret|apikey|password)") | Runtime Env Exposure | runtime env js leaked
+436 | GET | /config/runtime-env.js | status==200 && body_regex("(token|secret|apikey|password)") | Runtime Env Exposure | runtime env js leaked
+437 | GET | /public/env.js | status==200 && body_regex("(token|secret|apikey|password)") | Client Env Exposure | public env.js leaked
+438 | GET | /public/runtime-config.js | status==200 && body_regex("(token|secret|apikey|password)") | Client Config Exposure | runtime-config leaked
+439 | GET | /assets/env.js | status==200 && body_regex("(token|secret|apikey|password)") | Client Env Exposure | assets env.js leaked
+440 | GET | /assets/runtime-config.js | status==200 && body_regex("(token|secret|apikey|password)") | Client Config Exposure | runtime config leaked
+
+441 | GET | /openapi.json.bak | status==200 && (body_contains("\"openapi\"") || json_has_key("openapi")) | OpenAPI Backup Exposed | openapi backup accessible
+442 | GET | /swagger.json.bak | status==200 && (body_contains("\"swagger\"") || json_has_key("swagger")) | Swagger Backup Exposed | swagger backup accessible
+443 | GET | /openapi.json~ | status==200 && body_contains("\"openapi\"") | OpenAPI Backup Exposed | openapi editor backup
+444 | GET | /swagger.json~ | status==200 && body_contains("\"swagger\"") | Swagger Backup Exposed | swagger editor backup
+445 | GET | /graphql/schema.json | status==200 && json_valid() && body_contains("__schema") | GraphQL Schema Exposed | schema json returned
+446 | GET | /graphql/schema.graphql | status==200 && body_contains("type Query") | GraphQL Schema Exposed | schema graphql returned
+447 | GET | /api/schema | status==200 && (body_contains("__schema") || body_contains("openapi")) | Schema Endpoint Exposed | schema endpoint present
+448 | GET | /api/openapi.yaml | status==200 && body_regex("^openapi:\\s*3\\.") | OpenAPI Spec Exposed | yaml spec returned
+449 | GET | /api/swagger.yaml | status==200 && body_regex("^swagger:\\s*['\"]?2\\.0") | Swagger Spec Exposed | yaml spec returned
+450 | GET | /api-docs.json | status==200 && (json_has_key("openapi") || json_has_key("swagger")) | API Spec Exposed | api-docs.json returns spec
+451 | POST | /graphql | status==200 && body_contains("errors") && body_contains("locations") | GraphQL Endpoint Detected | graphql error structure returned
+452 | GET | /graphiql | status==200 && body_contains("GraphiQL") | GraphiQL Interface Enabled | graphiql ui exposed
+453 | GET | /playground | status==200 && body_contains("GraphQL Playground") | GraphQL Playground Exposed | playground ui available
+454 | GET | /v1/graphql | status==200 && body_contains("query") | Versioned GraphQL Endpoint | graphql v1 active
+455 | GET | /api/graphql | status==200 && body_contains("errors") | GraphQL API Endpoint | graphql api detected
+456 | GET | /gql | status==200 && body_contains("errors") | Short GraphQL Endpoint | gql endpoint active
+457 | GET | /.well-known/graphql | status==200 | Well-known GraphQL Endpoint | graphql config exposed
+458 | GET | /api/introspection | status==200 && body_contains("__schema") | GraphQL Introspection Enabled | schema returned
+459 | GET | /query | status==200 && body_contains("errors") | GraphQL Query Endpoint | graphql errors returned
+460 | GET | /mutation | status==200 && body_contains("errors") | GraphQL Mutation Endpoint | graphql mutation endpoint active
+461 | GET | /api/v1/openapi.json | status==200 && json_has_key("openapi") | Versioned OpenAPI Exposed | openapi spec returned
+462 | GET | /swagger/index.html | status==200 && body_contains("Swagger UI") | Swagger UI Exposed | swagger interface
+463 | GET | /api-docs/ | status==200 && body_contains("openapi") | API Docs Directory | api documentation exposed
+464 | GET | /v2/api-docs | status==200 && json_has_key("swagger") | Swagger v2 Spec | swagger json returned
+465 | GET | /v3/api-docs | status==200 && json_has_key("openapi") | OpenAPI v3 Spec | openapi json returned
+466 | GET | /api/swagger.json | status==200 && json_has_key("swagger") | Swagger JSON Exposed | swagger spec returned
+467 | GET | /api/v2/swagger.json | status==200 && json_has_key("swagger") | Versioned Swagger Spec | swagger v2 exposed
+468 | GET | /docs/swagger.json | status==200 && json_has_key("swagger") | Swagger JSON in Docs | docs spec returned
+469 | GET | /api/config | status==200 && body_contains("environment") | API Config Exposed | environment config returned
+470 | GET | /api/status | status==200 && body_contains("uptime") | API Status Endpoint | uptime info returned
+471 | GET | /api/healthcheck | status==200 && body_contains("status") | Healthcheck Endpoint | health status returned
+472 | GET | /api/metrics | status==200 && body_contains("requests_total") | Metrics Endpoint | metrics exposed
+473 | GET | /api/debug | status==200 | Debug Endpoint Exposed | debug endpoint accessible
+474 | GET | /api/env | status==200 && body_contains("NODE_ENV") | Environment Variables Exposed | env leaked
+475 | GET | /api/internal | status==200 | Internal API Accessible | internal endpoint reachable
+476 | GET | /api/private | status==200 | Private API Accessible | private api reachable
+477 | GET | /api/admin/config | status==200 | Admin API Config Exposed | admin config accessible
+478 | GET | /api/v1/admin | status==200 | Admin API Endpoint | admin api reachable
+479 | GET | /api/test | status==200 | Test API Endpoint | test endpoint active
+480 | GET | /api/dev | status==200 | Dev API Endpoint | dev endpoint active
+481 | GET | /.env | status==200 && body_contains("DB_PASSWORD") | .env File Exposed | sensitive env variables leaked
+482 | GET | /.env.production | status==200 | Production Env File | production env exposed
+483 | GET | /.env.dev | status==200 | Dev Env File | development env exposed
+484 | GET | /.git/config | status==200 && body_contains("[remote") | Git Config Exposed | git repository config leaked
+485 | GET | /.git/HEAD | status==200 && body_contains("ref:") | Git Repository Exposed | git head reference exposed
+486 | GET | /.git/index | status==200 | Git Index Exposed | git index downloadable
+487 | GET | /.svn/entries | status==200 | SVN Repository Exposed | svn metadata accessible
+488 | GET | /.hg/store | status==200 | Mercurial Repo Exposed | hg repository accessible
+489 | GET | /docker-compose.yml | status==200 && body_contains("services:") | Docker Compose File Exposed | docker config leaked
+490 | GET | /Dockerfile | status==200 && body_contains("FROM") | Dockerfile Exposed | docker build file accessible
+491 | GET | /kubernetes.yml | status==200 | Kubernetes Config Exposed | k8s config leaked
+492 | GET | /deployment.yaml | status==200 | Deployment Config Exposed | deployment yaml accessible
+493 | GET | /.circleci/config.yml | status==200 | CI Config Exposed | circleci config leaked
+494 | GET | /.github/workflows/main.yml | status==200 | GitHub Workflow Exposed | ci workflow leaked
+495 | GET | /.gitlab-ci.yml | status==200 | GitLab CI Config Exposed | gitlab ci exposed
+496 | GET | /jenkinsfile | status==200 | Jenkinsfile Exposed | pipeline script leaked
+497 | GET | /jenkins | status==200 && body_contains("Dashboard") | Jenkins Dashboard | jenkins accessible
+498 | GET | /teamcity | status==200 | TeamCity Exposed | teamcity accessible
+499 | GET | /bitbucket-pipelines.yml | status==200 | Bitbucket Pipeline Exposed | pipeline config leaked
+500 | GET | /azure-pipelines.yml | status==200 | Azure Pipeline Exposed | azure pipeline leaked
+501 | GET | /backup.tar | status==200 && header_contains("application/x-tar") | TAR Backup Exposed | tar archive downloadable
+502 | GET | /backup.tar.gz | status==200 && file_signature("1F8B") | GZIP Backup Exposed | gz archive detected
+503 | GET | /backup.tgz | status==200 && file_signature("1F8B") | TGZ Backup Exposed | tgz archive downloadable
+504 | GET | /site_backup.zip | status==200 && file_signature("504B03") | Site Backup Exposed | zip archive confirmed
+505 | GET | /www_backup.zip | status==200 && file_signature("504B03") | WWW Backup Exposed | zip signature found
+506 | GET | /app_backup.zip | status==200 && file_signature("504B03") | App Backup Exposed | application backup downloadable
+507 | GET | /db_backup.sql | status==200 && body_contains("CREATE TABLE") | SQL Dump Exposed | sql schema present
+508 | GET | /database.sql | status==200 && body_contains("INSERT INTO") | Database Dump Exposed | sql data dump returned
+509 | GET | /dump.sql | status==200 && body_contains("MySQL dump") | MySQL Dump Exposed | mysqldump header found
+510 | GET | /backup.sql.gz | status==200 && file_signature("1F8B") | Compressed SQL Dump | gz sql dump exposed
+511 | GET | /backup.rar | status==200 && file_signature("52617221") | RAR Backup Exposed | rar archive confirmed
+512 | GET | /backup.7z | status==200 && file_signature("377ABCAF") | 7z Backup Exposed | 7zip archive exposed
+513 | GET | /old_site.zip | status==200 && file_signature("504B03") | Old Site Backup | legacy version downloadable
+514 | GET | /archive.zip | status==200 && file_signature("504B03") | Archive File Exposed | archive confirmed
+515 | GET | /v1_backup.zip | status==200 && file_signature("504B03") | Versioned Backup | v1 archive exposed
+516 | GET | /v2_backup.zip | status==200 && file_signature("504B03") | Versioned Backup | v2 archive exposed
+517 | GET | /prod_backup.zip | status==200 && file_signature("504B03") | Production Backup | production archive downloadable
+518 | GET | /staging_backup.zip | status==200 && file_signature("504B03") | Staging Backup | staging archive exposed
+519 | GET | /test_backup.zip | status==200 && file_signature("504B03") | Test Backup | test archive accessible
+520 | GET | /backup.old | status==200 | Old Backup File | legacy backup accessible
+521 | GET | /config.bak | status==200 && body_contains("=") | Config Backup Exposed | configuration parameters found
+522 | GET | /settings.bak | status==200 && body_contains("=") | Settings Backup | settings backup accessible
+523 | GET | /web.config.bak | status==200 | ASP.NET Config Backup | web.config backup exposed
+524 | GET | /wp-config.php.bak | status==200 && body_contains("DB_NAME") | WordPress Config Backup | wp credentials exposed
+525 | GET | /application.properties.bak | status==200 && body_contains("spring.datasource") | Spring Config Backup | db connection config leaked
+526 | GET | /application.yml.bak | status==200 && body_contains("datasource") | YAML Config Backup | yaml config exposed
+527 | GET | /config.php.save | status==200 | Saved Config File | config saved copy accessible
+528 | GET | /config.php.old | status==200 | Old Config File | old config exposed
+529 | GET | /db.sql.old | status==200 | Old SQL Dump | legacy database dump accessible
+530 | GET | /backup.zip.old | status==200 | Old Zip Backup | backup copy accessible
+531 | GET | /backup-2024.zip | status==200 && file_signature("504B03") | Yearly Backup | dated backup archive exposed
+532 | GET | /backup-2025.zip | status==200 && file_signature("504B03") | Yearly Backup | latest backup exposed
+533 | GET | /2023_backup.sql | status==200 && body_contains("CREATE TABLE") | Yearly SQL Dump | dated sql dump exposed
+534 | GET | /prod.sql | status==200 && body_contains("INSERT INTO") | Production SQL Dump | production db exposed
+535 | GET | /prod_dump.sql | status==200 | Production DB Dump | dump accessible
+536 | GET | /backup_db.sql | status==200 | Database Backup | db backup accessible
+537 | GET | /data_backup.tar.gz | status==200 && file_signature("1F8B") | Data Backup Archive | compressed archive exposed
+538 | GET | /full_backup.tar.gz | status==200 && file_signature("1F8B") | Full Backup | complete archive downloadable
+539 | GET | /code_backup.zip | status==200 && file_signature("504B03") | Code Backup | source code archive exposed
+540 | GET | /source_backup.zip | status==200 && file_signature("504B03") | Source Backup | code archive exposed
+541 | GET | /website_backup.tar | status==200 && header_contains("application/x-tar") | Website Backup | tar archive exposed
+542 | GET | /backup_site.tar.gz | status==200 && file_signature("1F8B") | Site Archive | compressed tar exposed
+543 | GET | /snapshot.zip | status==200 && file_signature("504B03") | Snapshot Backup | snapshot archive accessible
+544 | GET | /db_export.sql | status==200 && body_contains("CREATE DATABASE") | DB Export Exposed | db export returned
+545 | GET | /mysql.sql | status==200 && body_contains("MySQL dump") | MySQL Dump | mysql dump accessible
+546 | GET | /postgres.sql | status==200 && body_contains("PostgreSQL database dump") | PostgreSQL Dump | pg dump accessible
+547 | GET | /mongo_dump.gz | status==200 && file_signature("1F8B") | MongoDB Dump | compressed mongo dump exposed
+548 | GET | /elastic_backup.json | status==200 && body_contains("index") | Elasticsearch Backup | elastic data exposed
+549 | GET | /redis.rdb | status==200 | Redis Dump Exposed | rdb file downloadable
+550 | GET | /backup.rdb | status==200 | Redis Backup | redis dump accessible
+551 | GET | /uploads/backup.zip | status==200 && file_signature("504B03") | Uploaded Backup | backup in uploads directory
+552 | GET | /storage/backup.zip | status==200 | Storage Backup | storage archive accessible
+553 | GET | /public/backup.zip | status==200 | Public Backup | publicly accessible backup
+554 | GET | /files/backup.sql | status==200 | SQL Backup in Files | sql file in files directory
+555 | GET | /assets/backup.tar.gz | status==200 | Backup in Assets | compressed archive in assets
+556 | GET | /static/backup.zip | status==200 | Static Backup | archive in static folder
+557 | GET | /media/backup.sql | status==200 | Media SQL Dump | sql dump in media folder
+558 | GET | /private/backup.zip | status==200 | Private Folder Exposed | private backup accessible
+559 | GET | /tmp/backup.zip | status==200 | Temp Backup File | temporary backup accessible
+560 | GET | /logs/backup.zip | status==200 | Backup in Logs | archive in logs directory
+561 | GET | /storage/logs/laravel.log | status==200 && body_contains("Stack trace") | Laravel Log Exposed | application log leaked
+562 | GET | /logs/error.log | status==200 && body_contains("Exception") | Error Log Exposed | server errors leaked
+563 | GET | /logs/debug.log | status==200 && body_contains("DEBUG") | Debug Log Exposed | debug log accessible
+564 | GET | /logs/access.log | status==200 && body_contains("HTTP/1.") | Access Log Exposed | web access log exposed
+565 | GET | /server-status | status==200 && body_contains("Apache Server Status") | Apache Status Page | server status exposed
+566 | GET | /phpinfo.php | status==200 && body_contains("phpinfo()") | PHP Info Exposed | php configuration leaked
+567 | GET | /info.php | status==200 && body_contains("phpinfo()") | PHP Info Page | php info exposed
+568 | GET | /config.json | status==200 && json_has_key("database") | JSON Config Exposed | config json leaked
+569 | GET | /settings.json | status==200 && json_has_key("apiKey") | API Key Exposed | api key in json
+570 | GET | /credentials.json | status==200 && json_has_key("client_secret") | Credentials File | client secret leaked
+571 | GET | /.aws/credentials | status==200 && body_contains("aws_access_key_id") | AWS Credentials Exposed | aws keys leaked
+572 | GET | /.azure/config | status==200 | Azure Config Exposed | azure config accessible
+573 | GET | /.gcloud/configurations/config_default | status==200 | GCloud Config | gcp config exposed
+574 | GET | /firebase.json | status==200 | Firebase Config | firebase project config exposed
+575 | GET | /.firebase/hosting.cache | status==200 | Firebase Cache | firebase cache exposed
+576 | GET | /.env.local | status==200 | Local Env File | local environment config exposed
+577 | GET | /.env.staging | status==200 | Staging Env File | staging env exposed
+578 | GET | /secrets.json | status==200 && json_has_key("secret") | Secrets File | secrets exposed
+579 | GET | /secret.key | status==200 | Secret Key File | key file accessible
+580 | GET | /private.key | status==200 | Private Key File | private key exposed
+581 | GET | /id_rsa | status==200 && body_contains("BEGIN RSA PRIVATE KEY") | Private SSH Key | rsa key leaked
+582 | GET | /id_dsa | status==200 | DSA Private Key | dsa key exposed
+583 | GET | /id_ed25519 | status==200 | ED25519 Private Key | ssh key exposed
+584 | GET | /.ssh/id_rsa | status==200 | SSH Directory Key | ssh key accessible
+585 | GET | /.ssh/authorized_keys | status==200 | Authorized Keys File | authorized keys exposed
+586 | GET | /backup.env | status==200 | Backup Env File | env backup accessible
+587 | GET | /old.env | status==200 | Old Env File | legacy env accessible
+588 | GET | /.docker/config.json | status==200 | Docker Config | docker credentials exposed
+589 | GET | /.npmrc | status==200 && body_contains("_authToken") | NPM Token Exposed | npm token leaked
+590 | GET | /.yarnrc | status==200 | Yarn Config | yarn config accessible
+591 | GET | /.pypirc | status==200 | Python Config | python credentials exposed
+592 | GET | /composer.json | status==200 && json_has_key("require") | Composer File | dependency list exposed
+593 | GET | /package.json | status==200 && json_has_key("dependencies") | NPM Package File | package.json exposed
+594 | GET | /yarn.lock | status==200 | Yarn Lock File | dependency versions exposed
+595 | GET | /requirements.txt | status==200 | Python Requirements | dependencies exposed
+596 | GET | /Gemfile | status==200 | Ruby Gemfile | ruby dependencies exposed
+597 | GET | /config/database.yml | status==200 | Rails DB Config | database config exposed
+598 | GET | /database.yml | status==200 | Database YAML | db credentials potentially exposed
+599 | GET | /config/database.php | status==200 | PHP Database Config | db config exposed
+600 | GET | /local_settings.py | status==200 | Django Local Settings | sensitive config exposed
+601 | GET | /actuator | status==200 && (body_contains("_links") || body_contains("actuator")) | Spring Boot Actuator Exposed | actuator root accessible
+602 | GET | /actuator/health | status==200 && body_contains("status") | Spring Boot Health Exposed | health status returned
+603 | GET | /actuator/env | status==200 && (body_contains("propertySources") || body_contains("systemProperties")) | Spring Boot Env Exposed | environment properties leaked
+604 | GET | /actuator/configprops | status==200 && body_contains("beans") | Spring Boot Config Props Exposed | configuration properties visible
+605 | GET | /actuator/metrics | status==200 && body_contains("names") | Spring Boot Metrics Exposed | metrics names listed
+606 | GET | /actuator/beans | status==200 && body_contains("contexts") | Spring Boot Beans Exposed | bean list exposed
+607 | GET | /actuator/mappings | status==200 && body_contains("handlerMethods") | Spring Boot Mappings Exposed | route mappings leaked
+608 | GET | /actuator/threaddump | status==200 && body_contains("threadName") | Thread Dump Exposed | runtime threads leaked
+609 | GET | /actuator/heapdump | status==200 && header_contains("application/octet-stream") | Heap Dump Exposed | heapdump downloadable
+610 | GET | /actuator/loggers | status==200 && body_contains("configuredLevel") | Logger Config Exposed | logger levels exposed
+
+611 | GET | /metrics | status==200 && (body_contains("# HELP") || body_contains("# TYPE")) | Prometheus Metrics Exposed | prometheus format detected
+612 | GET | /prometheus | status==200 && (body_contains("# HELP") || body_contains("# TYPE")) | Prometheus Endpoint Exposed | metrics in prometheus format
+613 | GET | /_metrics | status==200 && body_contains("# HELP") | Metrics Endpoint Exposed | metrics output returned
+614 | GET | /debug/metrics | status==200 && body_contains("requests") | Debug Metrics Exposed | debug metrics visible
+615 | GET | /health | status==200 && body_contains("status") | Health Endpoint Exposed | service health shown
+616 | GET | /ready | status==200 && (body_contains("ready") || body_contains("ok")) | Readiness Probe Exposed | readiness response returned
+617 | GET | /live | status==200 && (body_contains("live") || body_contains("ok")) | Liveness Probe Exposed | liveness response returned
+618 | GET | /status/health | status==200 && body_contains("status") | Health Route Exposed | status health endpoint
+619 | GET | /version | status==200 && (body_contains("version") || body_regex("\\d+\\.\\d+\\.\\d+")) | Version Endpoint Exposed | version info returned
+620 | GET | /build-info | status==200 && (body_contains("build") || body_contains("commit")) | Build Info Exposed | build metadata exposed
+
+621 | GET | /api/actuator | status==200 && body_contains("_links") | Actuator Under /api | actuator accessible under api
+622 | GET | /api/metrics | status==200 && (body_contains("# HELP") || body_contains("requests")) | API Metrics Exposed | metrics accessible in api path
+623 | GET | /api/health | status==200 && body_contains("status") | API Health Exposed | health reachable under api
+624 | GET | /admin/metrics | status==200 && (body_contains("# HELP") || body_contains("requests")) | Admin Metrics Exposed | admin metrics visible
+625 | GET | /admin/health | status==200 && body_contains("status") | Admin Health Exposed | admin health visible
+626 | GET | /admin/status | status==200 && body_contains("uptime") | Admin Status Exposed | uptime data returned
+627 | GET | /admin/debug | status==200 | Admin Debug Exposed | debug page accessible
+628 | GET | /admin/logs | status==200 && (body_contains("log") || body_contains("tail")) | Admin Logs Exposed | logs page available
+629 | GET | /admin/config | status==200 && (body_contains("config") || body_contains("environment")) | Admin Config Exposed | configuration page accessible
+630 | GET | /admin/env | status==200 && (body_contains("ENV") || body_contains("PATH")) | Admin Env Exposed | env output visible
+
+631 | GET | /grafana | status==200 && (body_contains("Grafana") || body_contains("login")) | Grafana Exposed | grafana login reachable
+632 | GET | /grafana/login | status==200 && body_contains("Grafana") | Grafana Login Exposed | grafana login page
+633 | GET | /kibana | status==200 && (body_contains("kibana") || body_contains("Elastic")) | Kibana Exposed | kibana ui reachable
+634 | GET | /app/kibana | status==200 && body_contains("kibana") | Kibana App Exposed | kibana app accessible
+635 | GET | /elasticsearch | status==200 && body_contains("cluster_name") | Elasticsearch Info Exposed | elastic cluster info leaked
+636 | GET | /_cat/indices?v | status==200 && body_contains("health") | Elasticsearch Cat API Exposed | index listing accessible
+637 | GET | /_search | status==200 && (body_contains("hits") || body_contains("\"took\"")) | Elasticsearch Search API Exposed | search response returned
+638 | GET | /_cluster/health | status==200 && body_contains("status") | Elasticsearch Cluster Health Exposed | cluster health returned
+639 | GET | /_nodes | status==200 && body_contains("nodes") | Elasticsearch Nodes Exposed | nodes info returned
+640 | GET | /_snapshot | status==200 && body_contains("snapshots") | Elasticsearch Snapshot API Exposed | snapshot listing returned
+
+641 | GET | /adminer.php | status==200 && body_contains("Adminer") | Adminer Exposed | database admin ui found
+642 | GET | /adminer | status==200 && body_contains("Adminer") | Adminer Panel Exposed | adminer accessible
+643 | GET | /phpmyadmin | status==200 && (body_contains("phpMyAdmin") || body_contains("pma_username")) | phpMyAdmin Exposed | phpmyadmin login reachable
+644 | GET | /pma | status==200 && body_contains("phpMyAdmin") | phpMyAdmin Short Path | pma login found
+645 | GET | /myadmin | status==200 && body_contains("phpMyAdmin") | phpMyAdmin Alias | admin panel reachable
+646 | GET | /pgadmin | status==200 && body_contains("pgAdmin") | pgAdmin Exposed | postgres admin ui accessible
+647 | GET | /mongo-express | status==200 && body_contains("mongo-express") | Mongo Express Exposed | mongo admin ui reachable
+648 | GET | /redis-insight | status==200 && body_contains("Redis") | Redis Insight Exposed | redis admin ui reachable
+649 | GET | /rabbitmq | status==200 && (body_contains("RabbitMQ Management") || body_contains("login")) | RabbitMQ Mgmt Exposed | rabbitmq console reachable
+650 | GET | /hawtio | status==200 && body_contains("Hawtio") | Hawtio Console Exposed | hawtio ui accessible
+651 | GET | /admin | status==200 && (body_contains("Admin") || body_contains("Dashboard") || body_contains("login")) | Admin Panel Exposed | admin page reachable
+652 | GET | /administrator | status==200 && body_contains("login") | Admin Panel Exposed | administrator login page
+653 | GET | /admin/login | status==200 && body_contains("password") | Admin Login Exposed | login form present
+654 | GET | /admin/signin | status==200 && body_contains("Sign in") | Admin Sign-in Exposed | signin page present
+655 | GET | /admin/auth | status==200 && body_contains("login") | Admin Auth Endpoint | auth page present
+656 | GET | /admin/console | status==200 && body_contains("console") | Admin Console Exposed | console UI accessible
+657 | GET | /admin/dashboard | status==200 && body_contains("Dashboard") | Admin Dashboard Exposed | dashboard reachable
+658 | GET | /admin/panel | status==200 && body_contains("admin") | Admin Panel Exposed | panel detected
+659 | GET | /controlpanel | status==200 && body_contains("Control Panel") | Control Panel Exposed | control panel visible
+660 | GET | /cpanel | status==200 && (body_contains("cPanel") || body_contains("Web Host Manager")) | cPanel Exposed | cPanel page detected
+661 | GET | /whm | status==200 && body_contains("WHM") | WHM Exposed | WHM interface reachable
+662 | GET | /webadmin | status==200 && body_contains("admin") | Web Admin Exposed | webadmin page present
+663 | GET | /adminer/index.php | status==200 && body_contains("Adminer") | Adminer Exposed | adminer UI reachable
+664 | GET | /dbadmin | status==200 && body_contains("database") | DB Admin Panel | db admin interface detected
+665 | GET | /sqladmin | status==200 && body_contains("SQL") | SQL Admin Panel | sql admin page present
+666 | GET | /console | status==200 && body_contains("Console") | Console Endpoint Exposed | console page reachable
+667 | GET | /manage | status==200 && (body_contains("Manage") || body_contains("Administration")) | Management Portal Exposed | manage portal visible
+668 | GET | /management | status==200 && body_contains("management") | Management Portal Exposed | management page reachable
+669 | GET | /manager | status==200 && body_contains("Manager") | Manager Portal Exposed | manager interface present
+670 | GET | /admincp | status==200 && body_contains("admin") | AdminCP Exposed | admincp page visible
+
+671 | GET | /wp-admin/ | status==200 && (body_contains("WordPress") || body_contains("wp-login")) | WordPress Admin Exposed | wp-admin accessible
+672 | GET | /wp-login.php | status==200 && body_contains("WordPress") | WordPress Login Exposed | wp-login form present
+673 | GET | /wp-json/ | status==200 && body_contains("routes") | WP REST API Exposed | wp-json routes returned
+674 | GET | /wp-json/wp/v2/users | status==200 && body_contains("slug") | WP User Enumeration | users endpoint returns data
+675 | GET | /wp-content/debug.log | status==200 && body_contains("PHP") | WordPress Debug Log Exposed | debug.log accessible
+676 | GET | /xmlrpc.php | status==200 && body_contains("XML-RPC server accepts POST requests") | WordPress XML-RPC Enabled | xmlrpc enabled message
+677 | GET | /readme.html | status==200 && body_contains("WordPress") | WordPress Readme Exposed | version hints exposed
+678 | GET | /license.txt | status==200 && body_contains("WordPress") | WordPress License Exposed | wp footprint file
+679 | GET | /wp-content/uploads/ | status==200 && (body_contains("Index of") || body_contains("Parent Directory")) | WP Uploads Listing | directory listing found
+680 | GET | /wp-content/plugins/ | status==200 && body_contains("Index of") | WP Plugins Listing | directory listing found
+
+681 | GET | /administrator/index.php | status==200 && (body_contains("Joomla") || body_contains("com_login")) | Joomla Admin Exposed | joomla admin login page
+682 | GET | /joomla/administrator | status==200 && body_contains("Joomla") | Joomla Admin Exposed | admin interface detected
+683 | GET | /user/login | status==200 && body_contains("Drupal") | Drupal Login Exposed | drupal login page
+684 | GET | /admin/config | status==200 && body_contains("Drupal") | Drupal Admin Config Exposed | drupal admin path reachable
+685 | GET | /core/install.php | status==200 && body_contains("Drupal") | Drupal Installer Exposed | install script reachable
+686 | GET | /sites/default/settings.php | status==200 | Drupal Settings Exposed | settings file accessible
+687 | GET | /typo3/ | status==200 && body_contains("TYPO3") | TYPO3 Backend Exposed | typo3 login detected
+688 | GET | /typo3/index.php | status==200 && body_contains("TYPO3") | TYPO3 Login Exposed | typo3 login form
+689 | GET | /bitrix/admin/ | status==200 && body_contains("Bitrix") | Bitrix Admin Exposed | bitrix admin page
+690 | GET | /umbraco | status==200 && body_contains("Umbraco") | Umbraco Login Exposed | umbraco UI detected
+
+691 | GET | /ghost | status==200 && body_contains("Ghost") | Ghost Admin Exposed | ghost admin page
+692 | GET | /ghost/#/signin | status==200 && body_contains("Ghost") | Ghost Sign-in Exposed | signin view reachable
+693 | GET | /wp | status==200 && (body_contains("WordPress") || body_contains("wp-content")) | WordPress Subdir | wp instance detected
+694 | GET | /blog/wp-login.php | status==200 && body_contains("WordPress") | WordPress Login in Blog | wp login reachable
+695 | GET | /shop/wp-admin/ | status==200 && body_contains("WordPress") | WP Admin in Shop | wp admin reachable
+696 | GET | /cms | status==200 && body_contains("login") | CMS Panel Exposed | cms login detected
+697 | GET | /cms/login | status==200 && body_contains("password") | CMS Login Exposed | login form present
+698 | GET | /backend | status==200 && body_contains("login") | Backend Panel Exposed | backend login reachable
+699 | GET | /backoffice | status==200 && body_contains("login") | Backoffice Exposed | backoffice login reachable
+700 | GET | /staff | status==200 && body_contains("login") | Staff Portal Exposed | staff login present
+
+701 | GET | /laravel.log | status==200 && body_contains("Stack trace") | Laravel Log Exposed | laravel stack trace in log
+702 | GET | /storage/logs/ | status==200 && body_contains("Index of") | Logs Directory Listing | logs directory indexed
+703 | GET | /_ignition/health-check | status==200 && body_contains("can_execute_commands") | Laravel Ignition Exposed | ignition health-check accessible
+704 | GET | /_ignition/execute-solution | status==405 || (status==200 && body_contains("Ignition")) | Ignition Endpoint Present | ignition route exists
+705 | GET | /vendor/phpunit/phpunit/src/Util/PHP/eval-stdin.php | status==200 && body_contains("PHPUnit") | PHPUnit File Exposed | phpunit eval file accessible
+706 | GET | /vendor/phpunit/phpunit/ | status==200 && (body_contains("Index of") || body_contains("phpunit")) | PHPUnit Directory Exposed | vendor phpunit accessible
+707 | GET | /app_dev.php | status==200 && body_contains("Symfony") | Symfony Dev Front Controller | app_dev.php reachable
+708 | GET | /_profiler | status==200 && body_contains("Symfony Profiler") | Symfony Profiler Exposed | profiler UI accessible
+709 | GET | /_wdt | status==200 && body_contains("Symfony") | Symfony Web Debug Toolbar | wdt endpoint accessible
+710 | GET | /config/packages/dev/ | status==200 && body_contains("Index of") | Symfony Dev Config Listing | dev config listed
+
+711 | GET | /rails/info/routes | status==200 && (body_contains("Routes") || body_contains("ActionController")) | Rails Routes Exposed | routes page accessible
+712 | GET | /rails/mailers | status==200 && body_contains("Rails Mailers") | Rails Mailers Exposed | mailer previews listed
+713 | GET | /rails/info/properties | status==200 && body_contains("Ruby") | Rails Properties Exposed | environment properties
+714 | GET | /sidekiq | status==200 && (body_contains("Sidekiq") || body_contains("Dashboard")) | Sidekiq Dashboard Exposed | sidekiq UI reachable
+715 | GET | /resque | status==200 && body_contains("Resque") | Resque Dashboard Exposed | resque UI reachable
+716 | GET | /delayed_job | status==200 && body_contains("Delayed::Job") | Delayed Job UI Exposed | job dashboard reachable
+717 | GET | /active_storage/blobs | status==200 | Rails ActiveStorage Endpoint | active storage endpoint accessible
+718 | GET | /admin/sidekiq | status==200 && body_contains("Sidekiq") | Sidekiq Under Admin | dashboard reachable
+719 | GET | /jobs | status==200 && body_contains("jobs") | Jobs Dashboard Exposed | job page accessible
+720 | GET | /queue | status==200 && body_contains("queue") | Queue Dashboard Exposed | queue UI detected
+
+721 | GET | /django-admin/ | status==200 && (body_contains("Django administration") || body_contains("Log in")) | Django Admin Exposed | django admin login
+722 | GET | /admin/login/?next=/admin/ | status==200 && body_contains("Django administration") | Django Admin Login | django login form
+723 | GET | /__debug__/ | status==200 && body_contains("Django Debug Toolbar") | Django Debug Toolbar Exposed | debug toolbar UI
+724 | GET | /static/admin/ | status==200 && body_contains("Index of") | Django Admin Static Listing | directory listing found
+725 | GET | /sentry | status==200 && body_contains("Sentry") | Sentry UI Exposed | sentry page reachable
+726 | GET | /sentry/login | status==200 && body_contains("Sentry") | Sentry Login Exposed | login page present
+727 | GET | /flower | status==200 && body_contains("Flower") | Celery Flower Exposed | flower dashboard reachable
+728 | GET | /rq | status==200 && body_contains("RQ Dashboard") | RQ Dashboard Exposed | rq dashboard UI
+729 | GET | /admin/celery | status==200 && body_contains("Celery") | Celery Admin UI | celery admin page
+730 | GET | /celery | status==200 && body_contains("Celery") | Celery UI Exposed | celery page reachable
+
+731 | GET | /next.config.js | status==200 && body_contains("module.exports") | Next.js Config Exposed | next.config.js accessible
+732 | GET | /_next/static/ | status==200 && body_contains("Index of") | Next.js Static Listing | _next static directory indexed
+733 | GET | /_nuxt/ | status==200 && body_contains("Index of") | Nuxt Static Listing | nuxt assets indexed
+734 | GET | /sitemap.xml | status==200 && body_contains("<urlset") | Sitemap Exposed | urlset returned
+735 | GET | /sitemap_index.xml | status==200 && body_contains("<sitemapindex") | Sitemap Index Exposed | sitemap index returned
+736 | GET | /robots.txt | status==200 && (body_contains("Disallow:") || body_contains("Allow:")) | robots.txt Exposed | crawler rules disclosed
+737 | GET | /server.js | status==200 && body_contains("express") | Node Server File Exposed | express server source leaked
+738 | GET | /app.js | status==200 && (body_contains("express") || body_contains("require(")) | Node App Source Exposed | node app code leaked
+739 | GET | /webpack.config.js | status==200 && body_contains("module.exports") | Webpack Config Exposed | bundler config leaked
+740 | GET | /vite.config.js | status==200 && body_contains("defineConfig") | Vite Config Exposed | vite config leaked
+
+741 | GET | /api/admin | status==200 && body_contains("admin") | API Admin Endpoint | admin api reachable
+742 | GET | /api/admin/login | status==200 && body_contains("password") | API Admin Login | login form returned
+743 | GET | /cms/admin | status==200 && body_contains("admin") | CMS Admin Endpoint | cms admin reachable
+744 | GET | /console/login | status==200 && body_contains("login") | Console Login Exposed | console login detected
+745 | GET | /dashboard/login | status==200 && body_contains("login") | Dashboard Login Exposed | dashboard login page
+746 | GET | /admin.php | status==200 && body_contains("login") | Legacy Admin PHP | legacy admin page reachable
+747 | GET | /login/admin | status==200 && body_contains("admin") | Admin Login Route | admin login route works
+748 | GET | /panel/login | status==200 && body_contains("password") | Panel Login Exposed | panel login page
+749 | GET | /secure/admin | status==200 && body_contains("login") | Secure Admin Route | admin route accessible
+750 | GET | /staff/login | status==200 && body_contains("password") | Staff Login Exposed | staff login form present
+751 | GET | /s3/ | status==200 && body_contains("<ListBucketResult") | S3 Bucket Listing Enabled | bucket XML listing returned
+752 | GET | /bucket/ | status==200 && body_contains("<ListBucketResult") | Bucket Listing Enabled | object listing accessible
+753 | GET | /storage/ | status==200 && body_contains("<ListBucketResult") | Cloud Storage Listing | storage bucket exposed
+754 | GET | /media/ | status==200 && body_contains("<ListBucketResult") | Media Bucket Listing | object listing accessible
+755 | GET | /static/ | status==200 && body_contains("<ListBucketResult") | Static Bucket Listing | static objects exposed
+756 | GET | /uploads/ | status==200 && body_contains("<ListBucketResult") | Upload Bucket Listing | upload objects visible
+757 | GET | /assets/ | status==200 && body_contains("<ListBucketResult") | Assets Bucket Listing | asset objects exposed
+758 | GET | /backup/ | status==200 && body_contains("<ListBucketResult") | Backup Bucket Listing | backup objects visible
+759 | GET | /private/ | status==200 && body_contains("<ListBucketResult") | Private Bucket Misconfig | private objects listed
+760 | GET | /logs/ | status==200 && body_contains("<ListBucketResult") | Log Bucket Listing | log files visible
+
+761 | GET | /?restype=container&comp=list | status==200 && body_contains("<EnumerationResults") | Azure Blob Listing Enabled | blob listing XML returned
+762 | GET | /container/?restype=container&comp=list | status==200 && body_contains("<Blob>") | Azure Container Listing | blob entries visible
+763 | GET | /azure/ | status==200 && body_contains("<EnumerationResults") | Azure Storage Exposed | blob listing returned
+764 | GET | /blob/ | status==200 && body_contains("<Blob>") | Azure Blob Accessible | blob entries visible
+765 | GET | /storageaccount/ | status==200 && body_contains("<EnumerationResults") | Azure Storage Misconfig | storage listing exposed
+
+766 | GET | /gcs/ | status==200 && body_contains("<ListBucketResult") | GCS Bucket Listing | google cloud storage listing
+767 | GET | /google/ | status==200 && body_contains("<ListBucketResult") | GCS Bucket Accessible | object listing returned
+768 | GET | /cloudstorage/ | status==200 && body_contains("<ListBucketResult") | Cloud Storage Listing | bucket xml returned
+769 | GET | /public-bucket/ | status==200 && body_contains("<ListBucketResult") | Public Bucket | public objects listed
+770 | GET | /files-bucket/ | status==200 && body_contains("<ListBucketResult") | Files Bucket | object listing accessible
+
+771 | GET | /.firebase/ | status==200 && body_contains("firebase") | Firebase Config Directory | firebase config exposed
+772 | GET | /firebase.json | status==200 && body_contains("hosting") | Firebase Config | firebase project config exposed
+773 | GET | /.firebaserc | status==200 && body_contains("projects") | Firebase RC File | firebase project mapping exposed
+774 | GET | /__/firebase/init.json | status==200 && body_contains("apiKey") | Firebase Init Config | firebase API key exposed
+775 | GET | /firebase/storage/ | status==200 && body_contains("<ListBucketResult") | Firebase Storage Listing | firebase bucket exposed
+
+776 | GET | /.supabase/config.toml | status==200 && body_contains("project_id") | Supabase Config Exposed | supabase project config
+777 | GET | /supabase/storage/ | status==200 && body_contains("<ListBucketResult") | Supabase Storage Listing | object listing exposed
+778 | GET | /supabase/functions/ | status==200 && body_contains("function") | Supabase Functions | serverless functions exposed
+779 | GET | /supabase/auth/ | status==200 && body_contains("auth") | Supabase Auth Endpoint | auth service reachable
+780 | GET | /supabase/rest/v1/ | status==200 && body_contains("swagger") | Supabase REST API | rest interface reachable
+
+781 | GET | /.terraform/ | status==200 && body_contains("terraform") | Terraform Directory Exposed | terraform artifacts exposed
+782 | GET | /terraform.tfstate | status==200 && body_contains("resources") | Terraform State Exposed | tfstate with resources leaked
+783 | GET | /terraform.tfvars | status==200 && body_contains("=") | Terraform Variables | variable file exposed
+784 | GET | /main.tf | status==200 && body_contains("resource") | Terraform File Exposed | infra config exposed
+785 | GET | /variables.tf | status==200 && body_contains("variable") | Terraform Variables File | infra variable definitions exposed
+
+786 | GET | /.aws/config | status==200 && body_contains("[default]") | AWS Config Exposed | aws config file accessible
+787 | GET | /.aws/credentials | status==200 && body_contains("aws_access_key_id") | AWS Credentials Exposed | aws keys leaked
+788 | GET | /aws/credentials | status==200 && body_contains("aws_secret_access_key") | AWS Credentials | secret key exposed
+789 | GET | /aws/config.json | status==200 && json_has_key("region") | AWS Config JSON | aws region config leaked
+790 | GET | /cloudformation.yml | status==200 && body_contains("Resources:") | CloudFormation Template | infra template exposed
+
+791 | GET | /cdn-cgi/trace | status==200 && body_contains("ip=") | Cloudflare Trace Endpoint | cloudflare debug info leaked
+792 | GET | /cdn/ | status==200 && body_contains("Index of") | CDN Directory Listing | cdn directory indexed
+793 | GET | /cloudfront/ | status==200 && body_contains("Index of") | CloudFront Directory Listing | cloudfront path indexed
+794 | GET | /edge/ | status==200 && body_contains("Index of") | Edge Storage Listing | edge directory listing
+795 | GET | /origin/ | status==200 && body_contains("Index of") | Origin Server Directory | origin path exposed
+
+796 | GET | /statuspage | status==200 && body_contains("Statuspage") | SaaS Status Page | statuspage UI reachable
+797 | GET | /status | status==200 && body_contains("Operational") | Status Page Exposed | service status visible
+798 | GET | /admin/statuspage | status==200 && body_contains("Statuspage") | Admin Status Interface | admin status panel
+799 | GET | /uptime | status==200 && body_contains("Uptime") | Uptime Monitor | uptime interface reachable
+800 | GET | /monitor | status==200 && body_contains("Monitor") | Monitoring Dashboard | monitor panel accessible
+
+801 | GET | /datadog | status==200 && body_contains("Datadog") | Datadog UI Exposed | datadog dashboard reachable
+802 | GET | /newrelic | status==200 && body_contains("New Relic") | New Relic Exposed | new relic interface
+803 | GET | /splunk | status==200 && body_contains("Splunk") | Splunk UI Exposed | splunk login reachable
+804 | GET | /cloudwatch | status==200 && body_contains("CloudWatch") | CloudWatch Console | aws console page detected
+805 | GET | /monitoring | status==200 && body_contains("monitoring") | Monitoring Portal | monitoring dashboard
+
+806 | GET | /slack | status==200 && body_contains("Slack") | Slack Integration Page | slack integration exposed
+807 | GET | /webhook | status==200 && body_contains("webhook") | Webhook Endpoint | webhook endpoint reachable
+808 | GET | /webhooks | status==200 && body_contains("webhook") | Webhooks Endpoint | webhook listing exposed
+809 | GET | /integrations | status==200 && body_contains("integration") | Integrations Portal | integrations page reachable
+810 | GET | /oauth/callback | status==200 | OAuth Callback Endpoint | oauth endpoint accessible
+
+811 | GET | /api/keys | status==200 && body_contains("key") | API Keys Endpoint | keys returned
+812 | GET | /apikeys | status==200 && body_contains("api") | API Keys Page | api key page reachable
+813 | GET | /tokens | status==200 && body_contains("token") | Tokens Endpoint | token endpoint exposed
+814 | GET | /access-tokens | status==200 && body_contains("token") | Access Tokens | tokens endpoint reachable
+815 | GET | /auth/tokens | status==200 && body_contains("token") | Auth Tokens Endpoint | token route exposed
+
+816 | GET | /.env.cloud | status==200 | Cloud Env File | cloud environment config
+817 | GET | /.env.aws | status==200 | AWS Env File | aws environment variables
+818 | GET | /.env.azure | status==200 | Azure Env File | azure environment config
+819 | GET | /.env.gcp | status==200 | GCP Env File | gcp environment config
+820 | GET | /.env.prod.cloud | status==200 | Prod Cloud Env | prod cloud variables exposed
+
+821 | GET | /backup-bucket/ | status==200 && body_contains("<ListBucketResult") | Backup Bucket | backup objects visible
+822 | GET | /prod-bucket/ | status==200 && body_contains("<ListBucketResult") | Prod Bucket | prod bucket listing
+823 | GET | /dev-bucket/ | status==200 && body_contains("<ListBucketResult") | Dev Bucket | dev bucket listing
+824 | GET | /staging-bucket/ | status==200 && body_contains("<ListBucketResult") | Staging Bucket | staging objects exposed
+825 | GET | /test-bucket/ | status==200 && body_contains("<ListBucketResult") | Test Bucket | test bucket exposed
+
+826 | GET | /signed-url/ | status==200 && body_contains("X-Amz-Signature") | Signed URL Exposure | signed url parameter present
+827 | GET | /download?file= | status==200 && body_contains("X-Amz-Expires") | Pre-signed Download | aws presigned params detected
+828 | GET | /storage?token= | status==200 && body_contains("Expires=") | Signed Storage Link | expiring token param detected
+829 | GET | /cdn?signature= | status==200 && body_contains("Signature=") | CDN Signed Link | signature param detected
+830 | GET | /file?AWSAccessKeyId= | status==200 && body_contains("AWSAccessKeyId") | AWS Access Key in URL | access key parameter exposed
+
+831 | GET | /digitalocean/ | status==200 && body_contains("<ListBucketResult") | DO Spaces Bucket | digitalocean storage exposed
+832 | GET | /spaces/ | status==200 && body_contains("<ListBucketResult") | Spaces Bucket | object listing accessible
+833 | GET | /linode/ | status==200 && body_contains("Index of") | Linode Storage Listing | directory indexed
+834 | GET | /backblaze/ | status==200 && body_contains("<ListBucketResult") | Backblaze Bucket | bucket listing returned
+835 | GET | /wasabi/ | status==200 && body_contains("<ListBucketResult") | Wasabi Bucket | object listing accessible
+
+836 | GET | /cloud/backup/ | status==200 && body_contains("<ListBucketResult") | Cloud Backup Bucket | backup bucket listing
+837 | GET | /cloud/logs/ | status==200 && body_contains("<ListBucketResult") | Cloud Logs Bucket | logs bucket listing
+838 | GET | /cloud/private/ | status==200 && body_contains("<ListBucketResult") | Cloud Private Bucket | private bucket listing
+839 | GET | /cloud/storage/ | status==200 && body_contains("<ListBucketResult") | Cloud Storage Bucket | storage listing returned
+840 | GET | /cloud/files/ | status==200 && body_contains("<ListBucketResult") | Cloud Files Bucket | files bucket listing
+
+841 | GET | /saas/admin | status==200 && body_contains("Admin") | SaaS Admin Panel | admin ui reachable
+842 | GET | /saas/dashboard | status==200 && body_contains("Dashboard") | SaaS Dashboard | dashboard reachable
+843 | GET | /saas/login | status==200 && body_contains("login") | SaaS Login Page | login page detected
+844 | GET | /tenant/admin | status==200 && body_contains("admin") | Multi-tenant Admin | tenant admin page
+845 | GET | /tenant/config | status==200 && body_contains("config") | Tenant Config | tenant config accessible
+
+846 | GET | /api/saas/config | status==200 && json_has_key("tenant") | SaaS Config API | tenant config returned
+847 | GET | /api/tenant/list | status==200 && body_contains("tenant") | Tenant Enumeration | tenant list returned
+848 | GET | /api/storage/list | status==200 && body_contains("files") | Storage List API | file listing returned
+849 | GET | /api/cloud/status | status==200 && body_contains("cloud") | Cloud Status API | cloud status endpoint
+850 | GET | /api/cloud/health | status==200 && body_contains("status") | Cloud Health API | health endpoint reachable
+
+851 | GET | /mobile-config.json | status==200 && json_has_key("apiKey") | Mobile Config Exposed | api key in mobile config
+852 | GET | /app-config.json | status==200 && json_has_key("clientId") | App Config Exposed | client id leaked
+853 | GET | /config.cloud.json | status==200 && json_has_key("cloud") | Cloud Config JSON | cloud config returned
+854 | GET | /settings.cloud.json | status==200 && json_has_key("storage") | Cloud Settings JSON | storage config exposed
+855 | GET | /cloud-config.yml | status==200 && body_contains("cloud") | Cloud Config YAML | cloud config file exposed
+
+856 | GET | /backup-cloud.zip | status==200 && file_signature("504B03") | Cloud Backup Archive | cloud backup downloadable
+857 | GET | /cloud-dump.sql | status==200 && body_contains("CREATE TABLE") | Cloud DB Dump | sql dump accessible
+858 | GET | /cloud-backup.tar.gz | status==200 && file_signature("1F8B") | Cloud TAR Backup | tar archive exposed
+859 | GET | /infra-backup.zip | status==200 && file_signature("504B03") | Infra Backup | infra backup archive exposed
+860 | GET | /prod-cloud-backup.zip | status==200 && file_signature("504B03") | Prod Cloud Backup | prod archive accessible
+
+861 | GET | /cloud/.git/config | status==200 && body_contains("[remote") | Cloud Git Repo Exposed | git config accessible
+862 | GET | /cloud/.env | status==200 && body_contains("=") | Cloud Env Exposed | env variables leaked
+863 | GET | /cloud/config.php | status==200 && body_contains("DB_") | Cloud Config PHP | database config leaked
+864 | GET | /cloud/application.yml | status==200 && body_contains("datasource") | Cloud YAML Config | db config exposed
+865 | GET | /cloud/secrets.json | status==200 && json_has_key("secret") | Cloud Secrets File | secrets exposed
+
+866 | GET | /backup-storage/ | status==200 && body_contains("<ListBucketResult") | Backup Storage Listing | object listing exposed
+867 | GET | /storage-private/ | status==200 && body_contains("<ListBucketResult") | Private Storage Listing | objects listed
+868 | GET | /storage-public/ | status==200 && body_contains("<ListBucketResult") | Public Storage Listing | objects visible
+869 | GET | /storage-prod/ | status==200 && body_contains("<ListBucketResult") | Prod Storage Listing | prod objects listed
+870 | GET | /storage-dev/ | status==200 && body_contains("<ListBucketResult") | Dev Storage Listing | dev objects listed
+
+871 | GET | /api/storage/bucket | status==200 && body_contains("bucket") | Storage Bucket API | bucket api returned
+872 | GET | /api/storage/config | status==200 && body_contains("storage") | Storage Config API | storage config returned
+873 | GET | /api/storage/health | status==200 && body_contains("status") | Storage Health API | storage health returned
+874 | GET | /api/storage/logs | status==200 && body_contains("log") | Storage Logs API | logs returned
+875 | GET | /api/storage/admin | status==200 && body_contains("admin") | Storage Admin API | admin endpoint accessible
+
+876 | GET | /azure-pipelines/ | status==200 && body_contains("pipeline") | Azure Pipeline UI | pipeline interface accessible
+877 | GET | /gcp-console/ | status==200 && body_contains("Google Cloud") | GCP Console Page | gcp console reachable
+878 | GET | /aws-console/ | status==200 && body_contains("AWS") | AWS Console Page | aws console page detected
+879 | GET | /cloud-console/ | status==200 && body_contains("Console") | Cloud Console UI | console reachable
+880 | GET | /cloud-admin/ | status==200 && body_contains("Admin") | Cloud Admin Panel | admin interface accessible
+
+881 | GET | /object-storage/ | status==200 && body_contains("<ListBucketResult") | Object Storage Listing | object listing exposed
+882 | GET | /object-store/ | status==200 && body_contains("<ListBucketResult") | Object Store Listing | bucket listing returned
+883 | GET | /bucket-list/ | status==200 && body_contains("<ListBucketResult") | Bucket List Endpoint | xml listing returned
+884 | GET | /bucket-config/ | status==200 && body_contains("bucket") | Bucket Config Endpoint | bucket config returned
+885 | GET | /bucket-policy | status==200 && body_contains("Statement") | Bucket Policy Exposed | policy json returned
+
+886 | GET | /cloudtrail/ | status==200 && body_contains("CloudTrail") | CloudTrail Logs | cloudtrail interface exposed
+887 | GET | /audit-logs/ | status==200 && body_contains("log") | Audit Logs Directory | audit logs listed
+888 | GET | /cloud-logs/ | status==200 && body_contains("log") | Cloud Logs Directory | log directory exposed
+889 | GET | /infra-logs/ | status==200 && body_contains("log") | Infra Logs | infra logs exposed
+890 | GET | /backup-logs/ | status==200 && body_contains("log") | Backup Logs | backup logs exposed
+
+891 | GET | /cdn-storage/ | status==200 && body_contains("<ListBucketResult") | CDN Storage Listing | bucket xml returned
+892 | GET | /edge-storage/ | status==200 && body_contains("<ListBucketResult") | Edge Storage Listing | edge bucket listing
+893 | GET | /origin-storage/ | status==200 && body_contains("<ListBucketResult") | Origin Storage Listing | origin bucket listing
+894 | GET | /files-storage/ | status==200 && body_contains("<ListBucketResult") | Files Storage Listing | files bucket listing
+895 | GET | /assets-storage/ | status==200 && body_contains("<ListBucketResult") | Assets Storage Listing | assets bucket listing
+
+896 | GET | /api/cloud/keys | status==200 && body_contains("key") | Cloud Keys API | cloud keys endpoint
+897 | GET | /api/cloud/secrets | status==200 && body_contains("secret") | Cloud Secrets API | secret endpoint reachable
+898 | GET | /api/cloud/admin | status==200 && body_contains("admin") | Cloud Admin API | admin endpoint reachable
+899 | GET | /api/cloud/buckets | status==200 && body_contains("bucket") | Cloud Buckets API | bucket listing returned
+900 | GET | /api/cloud/storage/list | status==200 && body_contains("files") | Cloud Storage List API | file list returned
+901 | GET | /debug | status==200 && body_contains("debug") | Debug Page Exposed | debug interface accessible
+902 | GET | /debug/ | status==200 && body_contains("Debug") | Debug Directory | debug directory reachable
+903 | GET | /debug/logs | status==200 && body_contains("log") | Debug Logs Exposed | logs accessible via debug path
+904 | GET | /debug/config | status==200 && body_contains("config") | Debug Config Exposed | configuration data visible
+905 | GET | /debug/env | status==200 && body_contains("ENV") | Debug Env Exposed | environment variables exposed
+906 | GET | /debug/status | status==200 && body_contains("status") | Debug Status Page | service status via debug
+907 | GET | /debug/vars | status==200 && body_contains("variable") | Debug Variables Exposed | runtime variables exposed
+908 | GET | /debug/health | status==200 && body_contains("status") | Debug Health Endpoint | health endpoint exposed
+909 | GET | /debug/metrics | status==200 && body_contains("requests") | Debug Metrics Exposed | metrics via debug path
+910 | GET | /debug/trace | status==200 && body_contains("trace") | Debug Trace Exposed | stack trace accessible
+
+911 | GET | /logs | status==200 && body_contains("Index of") | Logs Directory Listing | directory index exposed
+912 | GET | /logs/ | status==200 && body_contains("Parent Directory") | Logs Directory Listing | logs directory indexed
+913 | GET | /logs/app.log | status==200 && body_contains("ERROR") | App Log Exposed | application errors visible
+914 | GET | /logs/system.log | status==200 && body_contains("System") | System Log Exposed | system log accessible
+915 | GET | /logs/debug.log | status==200 && body_contains("DEBUG") | Debug Log Exposed | debug log leaked
+916 | GET | /logs/production.log | status==200 && body_contains("INFO") | Production Log Exposed | prod logs accessible
+917 | GET | /logs/staging.log | status==200 && body_contains("WARN") | Staging Log Exposed | staging logs accessible
+918 | GET | /logs/error.log | status==200 && body_contains("Exception") | Error Log Exposed | exception details visible
+919 | GET | /logs/access.log | status==200 && body_contains("HTTP/1.") | Access Log Exposed | access log exposed
+920 | GET | /logs/trace.log | status==200 && body_contains("TRACE") | Trace Log Exposed | trace logs accessible
+
+921 | GET | /monitoring | status==200 && body_contains("Monitoring") | Monitoring Dashboard | monitoring UI reachable
+922 | GET | /monitoring/dashboard | status==200 && body_contains("Dashboard") | Monitoring Dashboard | dashboard accessible
+923 | GET | /monitoring/health | status==200 && body_contains("status") | Monitoring Health | health endpoint exposed
+924 | GET | /monitoring/logs | status==200 && body_contains("log") | Monitoring Logs | logs via monitoring
+925 | GET | /monitoring/metrics | status==200 && body_contains("requests") | Monitoring Metrics | metrics accessible
+926 | GET | /status/metrics | status==200 && body_contains("requests") | Status Metrics Exposed | metrics endpoint reachable
+927 | GET | /status/logs | status==200 && body_contains("log") | Status Logs Exposed | logs under status path
+928 | GET | /internal/monitor | status==200 && body_contains("Monitor") | Internal Monitor | internal monitoring panel
+929 | GET | /internal/status | status==200 && body_contains("status") | Internal Status Page | internal status visible
+930 | GET | /internal/metrics | status==200 && body_contains("requests") | Internal Metrics | metrics under internal path
+
+931 | GET | /hidden | status==200 | Hidden Endpoint Accessible | hidden page reachable
+932 | GET | /.hidden | status==200 | Hidden Dot Path | dot hidden path accessible
+933 | GET | /secret | status==200 | Secret Page Exposed | secret endpoint reachable
+934 | GET | /.secret | status==200 | Secret Dot Path | dot secret endpoint accessible
+935 | GET | /private/debug | status==200 && body_contains("debug") | Private Debug Page | debug page under private
+936 | GET | /private/logs | status==200 && body_contains("log") | Private Logs Exposed | logs under private path
+937 | GET | /internal/debug | status==200 && body_contains("debug") | Internal Debug Page | debug page internal
+938 | GET | /internal/logs | status==200 && body_contains("log") | Internal Logs | logs internal
+939 | GET | /internal/config | status==200 && body_contains("config") | Internal Config Page | config visible
+940 | GET | /internal/env | status==200 && body_contains("ENV") | Internal Env Page | environment variables exposed
+
+941 | GET | /test/debug | status==200 && body_contains("debug") | Test Debug Page | debug under test path
+942 | GET | /test/logs | status==200 && body_contains("log") | Test Logs Exposed | logs in test path
+943 | GET | /dev/debug | status==200 && body_contains("debug") | Dev Debug Page | debug page in dev
+944 | GET | /dev/logs | status==200 && body_contains("log") | Dev Logs Exposed | logs in dev path
+945 | GET | /dev/status | status==200 && body_contains("status") | Dev Status Page | status under dev
+946 | GET | /qa/debug | status==200 && body_contains("debug") | QA Debug Page | debug page in qa
+947 | GET | /qa/logs | status==200 && body_contains("log") | QA Logs Exposed | logs in qa path
+948 | GET | /sandbox/debug | status==200 && body_contains("debug") | Sandbox Debug Page | debug page accessible
+949 | GET | /sandbox/logs | status==200 && body_contains("log") | Sandbox Logs | logs under sandbox
+950 | GET | /sandbox/status | status==200 && body_contains("status") | Sandbox Status | status page exposed
+
+951 | GET | /diagnostics | status==200 && body_contains("Diagnostic") | Diagnostics Page | diagnostic interface accessible
+952 | GET | /diagnostics/logs | status==200 && body_contains("log") | Diagnostics Logs | logs under diagnostics
+953 | GET | /diagnostics/health | status==200 && body_contains("status") | Diagnostics Health | health under diagnostics
+954 | GET | /trace | status==200 && body_contains("trace") | Trace Endpoint | trace data accessible
+955 | GET | /stacktrace | status==200 && body_contains("Exception") | Stacktrace Page | exception details exposed
+956 | GET | /error | status==200 && body_contains("Exception") | Error Page Reveals Stacktrace | detailed error shown
+957 | GET | /500 | status==500 && body_contains("Exception") | Verbose 500 Error | stack trace revealed
+958 | GET | /debug/error | status==200 && body_contains("Exception") | Debug Error Page | stack trace via debug
+959 | GET | /_debug | status==200 && body_contains("debug") | Underscore Debug Page | hidden debug endpoint
+960 | GET | /_internal | status==200 | Underscore Internal Path | internal endpoint accessible
+
+961 | GET | /.well-known/debug | status==200 && body_contains("debug") | Well-known Debug Endpoint | debug path exposed
+962 | GET | /.well-known/status | status==200 && body_contains("status") | Well-known Status | status endpoint exposed
+963 | GET | /.well-known/health | status==200 && body_contains("status") | Well-known Health | health endpoint exposed
+964 | GET | /.well-known/logs | status==200 && body_contains("log") | Well-known Logs | logs under well-known
+965 | GET | /.well-known/monitor | status==200 && body_contains("Monitor") | Well-known Monitor | monitoring endpoint
+
+966 | GET | /_health | status==200 && body_contains("status") | Underscore Health Endpoint | health endpoint accessible
+967 | GET | /_status | status==200 && body_contains("status") | Underscore Status Endpoint | status endpoint accessible
+968 | GET | /_logs | status==200 && body_contains("log") | Underscore Logs Endpoint | logs endpoint reachable
+969 | GET | /_metrics | status==200 && body_contains("requests") | Underscore Metrics Endpoint | metrics endpoint reachable
+970 | GET | /_monitor | status==200 && body_contains("Monitor") | Underscore Monitor Endpoint | monitoring endpoint accessible
+
+971 | GET | /admin/debug/logs | status==200 && body_contains("log") | Admin Debug Logs | admin logs accessible
+972 | GET | /admin/monitoring | status==200 && body_contains("Monitoring") | Admin Monitoring Panel | monitoring panel exposed
+973 | GET | /admin/diagnostics | status==200 && body_contains("Diagnostic") | Admin Diagnostics | diagnostics interface exposed
+974 | GET | /admin/internal | status==200 | Admin Internal Endpoint | internal admin path accessible
+975 | GET | /admin/test | status==200 | Admin Test Endpoint | test endpoint under admin
+
+976 | GET | /system/debug | status==200 && body_contains("debug") | System Debug Page | system debug interface
+977 | GET | /system/logs | status==200 && body_contains("log") | System Logs | system logs accessible
+978 | GET | /system/metrics | status==200 && body_contains("requests") | System Metrics | metrics under system path
+979 | GET | /system/status | status==200 && body_contains("status") | System Status | system status exposed
+980 | GET | /system/health | status==200 && body_contains("status") | System Health | health endpoint exposed
+
+981 | GET | /traceback | status==200 && body_contains("Traceback") | Python Traceback Exposed | traceback page accessible
+982 | GET | /exception | status==200 && body_contains("Exception") | Exception Page Exposed | verbose exception details
+983 | GET | /runtime | status==200 && body_contains("runtime") | Runtime Info Exposed | runtime information shown
+984 | GET | /runtime/metrics | status==200 && body_contains("requests") | Runtime Metrics | runtime metrics accessible
+985 | GET | /runtime/logs | status==200 && body_contains("log") | Runtime Logs | runtime logs exposed
+
+986 | GET | /healthz | status==200 && body_contains("ok") | Healthz Endpoint | health check endpoint
+987 | GET | /readyz | status==200 && body_contains("ok") | Readyz Endpoint | readiness endpoint
+988 | GET | /livez | status==200 && body_contains("ok") | Livez Endpoint | liveness endpoint
+989 | GET | /ping | status==200 && body_contains("pong") | Ping Endpoint | ping response returned
+990 | GET | /metrics/prometheus | status==200 && body_contains("# HELP") | Prometheus Metrics | prometheus output returned
+
+991 | GET | /_profiler/phpinfo | status==200 && body_contains("phpinfo()") | Profiler PHP Info | phpinfo via profiler
+992 | GET | /_debugbar | status==200 && body_contains("DebugBar") | DebugBar Exposed | debugbar interface
+993 | GET | /_debugbar/assets | status==200 && body_contains("debugbar") | DebugBar Assets | debugbar assets accessible
+994 | GET | /profiler | status==200 && body_contains("Profiler") | Profiler Page Exposed | profiler interface
+995 | GET | /internal/profiler | status==200 && body_contains("Profiler") | Internal Profiler | profiler under internal
+996 | GET | /monitor/status | status==200 && body_contains("status") | Monitor Status Page | monitor status endpoint
+997 | GET | /monitor/debug | status==200 && body_contains("debug") | Monitor Debug Page | debug under monitor
+998 | GET | /monitor/logs | status==200 && body_contains("log") | Monitor Logs | logs under monitor
+999 | GET | /monitor/trace | status==200 && body_contains("trace") | Monitor Trace | trace endpoint under monitor
+1000 | GET | /internal/hidden | status==200 | Hidden Internal Endpoint | internal hidden endpoint accessible

@@ -1,0 +1,16 @@
+{
+  "target": "owasp.org",
+  "scan_id": "d4c3c951-af0c-41fd-a33e-15b994d10715",
+  "started_at": "2026-02-20T21:41:49.700244",
+  "finished_at": "2026-02-20T21:43:14.848733",
+  "subdomains_input_count": 1,
+  "endpoints_total_tested": 4750,
+  "found_count": 1,
+  "results": [
+    {
+      "url": "http://owasp.org/.well-known/http-opportunistic",
+      "path": "/.well-known/http-opportunistic",
+      "status": 200
+    }
+  ]
+}

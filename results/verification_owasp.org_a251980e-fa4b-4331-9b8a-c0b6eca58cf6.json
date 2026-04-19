@@ -1,0 +1,8 @@
+{
+  "target": "owasp.org",
+  "scan_id": "a251980e-fa4b-4331-9b8a-c0b6eca58cf6",
+  "started_at": "2026-02-20T16:02:31.727684+00:00",
+  "finished_at": "2026-02-20T16:02:31.727684+00:00",
+  "findings_count": 0,
+  "findings": []
+}

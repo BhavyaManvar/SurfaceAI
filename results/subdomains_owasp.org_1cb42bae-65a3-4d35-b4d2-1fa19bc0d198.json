@@ -1,0 +1,474 @@
+{
+  "target": "owasp.org",
+  "scan_id": "1cb42bae-65a3-4d35-b4d2-1fa19bc0d198",
+  "started_at": "2026-02-20T21:15:00.340973",
+  "finished_at": "2026-02-20T21:21:33.729543",
+  "scan_settings": {
+    "connect_timeout": 4.0,
+    "read_timeout": 6.0,
+    "max_retries": 4,
+    "timeout_retries": 3,
+    "max_redirects": 5,
+    "base_concurrency": 40,
+    "min_concurrency": 10,
+    "max_concurrency": 100,
+    "consistency_mode": true,
+    "live_status_codes": [
+      200,
+      204,
+      301,
+      302,
+      307,
+      308,
+      401,
+      403,
+      405
+    ],
+    "retry_status_codes": [
+      429,
+      500,
+      502,
+      503,
+      504
+    ]
+  },
+  "scan_config_hash": "808b39a18e287e72",
+  "results": [
+    {
+      "subdomain": "admin.owasp.org",
+      "status": 302,
+      "scheme": "https",
+      "final_url": "https://owasp.cloudflareaccess.com/cdn-cgi/access/login/admin.owasp.org?kid=dc462158310caea4ef90e04b8792187c1aa05332fe162acba3dc61f439f61563&meta=eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6ImRkNjlkNWNlZjRjMWZhY2QyYzQ3NzVkNDY1YTg0OTU2ZWE2YjE3YjdkODMwYTE0ODRkN2MzOTk3MzA5NzQyZjUifQ.eyJ0eXBlIjoibWV0YSIsImF1ZCI6ImRjNDYyMTU4MzEwY2FlYTRlZjkwZTA0Yjg3OTIxODdjMWFhMDUzMzJmZTE2MmFjYmEzZGM2MWY0MzlmNjE1NjMiLCJob3N0bmFtZSI6ImFkbWluLm93YXNwLm9yZyIsInJlZGlyZWN0X3VybCI6Ii8iLCJzZXJ2aWNlX3Rva2VuX3N0YXR1cyI6ZmFsc2UsImlzX3dhcnAiOmZhbHNlLCJpc19nYXRld2F5IjpmYWxzZSwiZXhwIjoxNzcxNjAyNjYwLCJuYmYiOjE3NzE2MDIzNjAsImlhdCI6MTc3MTYwMjM2MCwiYXV0aF9zdGF0dXMiOiJOT05FIiwibXRsc19hdXRoIjp7ImNlcnRfaXNzdWVyX2RuIjoiIiwiY2VydF9zZXJpYWwiOiIiLCJjZXJ0X2lzc3Vlcl9za2kiOiIiLCJjZXJ0X3ByZXNlbnRlZCI6ZmFsc2UsImNvbW1vbl9uYW1lIjoiIiwiYXV0aF9zdGF0dXMiOiJOT05FIn0sInJlYWxfY291bnRyeSI6IklOIiwiYXBwX3Nlc3Npb25faGFzaCI6ImZmYzMyMTk4M2FhMzJkNzdhMDc4Nzg2NDM5YjM4M2YyMTI3ZDM4NDI5M2FlNGEwM2NiOGRmYjM3NDAzMmU3MDgifQ.jWN86cOcQi4MmbZjb0x3die-Azys67XEs2eaJhwSC2dMqSKRxngRqU0NOqBu5Eb0fgSbrznATDYzXUJg__1oePRlPURpEVtDV0WREOcdW6E_6oGbwpFN-LIWEyk_-pyQjxAAoREnAr4CHz4MuWVY_tlsvRi_5Xgor_JnxCYggwXpE-wbdUL0YIm2pASBOx-Mj_4PS5B4KmS2djUAYJxu5juRO3Fod73JiTRQeRZBp0MNKJYV8DdTy6CCTIwC7TFtg7doiGUsSuD-aYpF8596sBDp9ka70L6BLh9rkx9Djl6jE5EFrWR8NUMop-7S5pWHGyXSqQVxISWkKiJGFKTpSA&redirect_url=%2F",
+      "redirect_chain": [
+        "https://admin.owasp.org",
+        "https://owasp.cloudflareaccess.com/cdn-cgi/access/login/admin.owasp.org?kid=dc462158310caea4ef90e04b8792187c1aa05332fe162acba3dc61f439f61563&meta=eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6ImRkNjlkNWNlZjRjMWZhY2QyYzQ3NzVkNDY1YTg0OTU2ZWE2YjE3YjdkODMwYTE0ODRkN2MzOTk3MzA5NzQyZjUifQ.eyJ0eXBlIjoibWV0YSIsImF1ZCI6ImRjNDYyMTU4MzEwY2FlYTRlZjkwZTA0Yjg3OTIxODdjMWFhMDUzMzJmZTE2MmFjYmEzZGM2MWY0MzlmNjE1NjMiLCJob3N0bmFtZSI6ImFkbWluLm93YXNwLm9yZyIsInJlZGlyZWN0X3VybCI6Ii8iLCJzZXJ2aWNlX3Rva2VuX3N0YXR1cyI6ZmFsc2UsImlzX3dhcnAiOmZhbHNlLCJpc19nYXRld2F5IjpmYWxzZSwiZXhwIjoxNzcxNjAyNjYwLCJuYmYiOjE3NzE2MDIzNjAsImlhdCI6MTc3MTYwMjM2MCwiYXV0aF9zdGF0dXMiOiJOT05FIiwibXRsc19hdXRoIjp7ImNlcnRfaXNzdWVyX2RuIjoiIiwiY2VydF9zZXJpYWwiOiIiLCJjZXJ0X2lzc3Vlcl9za2kiOiIiLCJjZXJ0X3ByZXNlbnRlZCI6ZmFsc2UsImNvbW1vbl9uYW1lIjoiIiwiYXV0aF9zdGF0dXMiOiJOT05FIn0sInJlYWxfY291bnRyeSI6IklOIiwiYXBwX3Nlc3Npb25faGFzaCI6ImZmYzMyMTk4M2FhMzJkNzdhMDc4Nzg2NDM5YjM4M2YyMTI3ZDM4NDI5M2FlNGEwM2NiOGRmYjM3NDAzMmU3MDgifQ.jWN86cOcQi4MmbZjb0x3die-Azys67XEs2eaJhwSC2dMqSKRxngRqU0NOqBu5Eb0fgSbrznATDYzXUJg__1oePRlPURpEVtDV0WREOcdW6E_6oGbwpFN-LIWEyk_-pyQjxAAoREnAr4CHz4MuWVY_tlsvRi_5Xgor_JnxCYggwXpE-wbdUL0YIm2pASBOx-Mj_4PS5B4KmS2djUAYJxu5juRO3Fod73JiTRQeRZBp0MNKJYV8DdTy6CCTIwC7TFtg7doiGUsSuD-aYpF8596sBDp9ka70L6BLh9rkx9Djl6jE5EFrWR8NUMop-7S5pWHGyXSqQVxISWkKiJGFKTpSA&redirect_url=%2F"
+      ],
+      "resolved_ips": [
+        "104.20.44.163",
+        "172.66.157.115",
+        "2606:4700:8d77:f23a:8c43:a5f:7511:414f"
+      ],
+      "content_type": "",
+      "confidence": "medium",
+      "notes": "redirected_to_other_subdomain"
+    },
+    {
+      "subdomain": "austin.owasp.org",
+      "status": 302,
+      "scheme": "https",
+      "final_url": "https://www.owasp.org/index.php/Austin",
+      "redirect_chain": [
+        "https://austin.owasp.org",
+        "https://www.owasp.org/index.php/Austin"
+      ],
+      "resolved_ips": [
+        "104.20.44.163",
+        "172.66.157.115",
+        "2606:4700:8d77:f23a:8cca:a5e:7511:414f"
+      ],
+      "content_type": "text/html; charset=iso-8859-1",
+      "confidence": "medium",
+      "notes": "redirected_to_other_subdomain"
+    },
+    {
+      "subdomain": "board.owasp.org",
+      "status": 200,
+      "scheme": "https",
+      "final_url": "https://board.owasp.org",
+      "redirect_chain": [],
+      "resolved_ips": [
+        "104.20.44.163",
+        "172.66.157.115",
+        "2606:4700:8ca7:f23a:8c42:a5c:7511:414f"
+      ],
+      "content_type": "text/html; charset=utf-8",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "subdomain": "calendar.owasp.org",
+      "status": 301,
+      "scheme": "http",
+      "final_url": "https://calendar.owasp.org/",
+      "redirect_chain": [
+        "http://calendar.owasp.org",
+        "https://calendar.owasp.org/"
+      ],
+      "resolved_ips": [
+        "104.20.44.163",
+        "172.66.157.115"
+      ],
+      "content_type": "",
+      "confidence": "medium",
+      "notes": ""
+    },
+    {
+      "subdomain": "cloud.owasp.org",
+      "status": 302,
+      "scheme": "https",
+      "final_url": "https://cloud.owasp.org/index.php/login",
+      "redirect_chain": [
+        "https://cloud.owasp.org",
+        "https://cloud.owasp.org/index.php/login"
+      ],
+      "resolved_ips": [
+        "157.245.12.71",
+        "2604:a880:800:10::dbb:a001"
+      ],
+      "content_type": "text/html; charset=UTF-8",
+      "confidence": "medium",
+      "notes": ""
+    },
+    {
+      "subdomain": "contact.owasp.org",
+      "status": 302,
+      "scheme": "https",
+      "final_url": "https://owasporg.atlassian.net/servicedesk/customer/portal/7/group/18/create/72",
+      "redirect_chain": [
+        "https://contact.owasp.org",
+        "https://owasporg.atlassian.net/servicedesk/customer/portal/7/group/18/create/72"
+      ],
+      "resolved_ips": [
+        "104.20.44.163",
+        "172.66.157.115",
+        "2606:4700:8d77:f23a:8cc5:a5b:7511:414f"
+      ],
+      "content_type": "text/html; charset=iso-8859-1",
+      "confidence": "medium",
+      "notes": "redirected_to_other_subdomain"
+    },
+    {
+      "subdomain": "dev.owasp.org",
+      "status": 302,
+      "scheme": "https",
+      "final_url": "https://owasp.cloudflareaccess.com/cdn-cgi/access/login/dev.owasp.org?kid=b4d70d666db74010a4fcb18dca8eb2cc1ae027704aef55f577d54e9591df9f6a&meta=eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6ImRkNjlkNWNlZjRjMWZhY2QyYzQ3NzVkNDY1YTg0OTU2ZWE2YjE3YjdkODMwYTE0ODRkN2MzOTk3MzA5NzQyZjUifQ.eyJ0eXBlIjoibWV0YSIsImF1ZCI6ImI0ZDcwZDY2NmRiNzQwMTBhNGZjYjE4ZGNhOGViMmNjMWFlMDI3NzA0YWVmNTVmNTc3ZDU0ZTk1OTFkZjlmNmEiLCJob3N0bmFtZSI6ImRldi5vd2FzcC5vcmciLCJyZWRpcmVjdF91cmwiOiIvIiwic2VydmljZV90b2tlbl9zdGF0dXMiOmZhbHNlLCJpc193YXJwIjpmYWxzZSwiaXNfZ2F0ZXdheSI6ZmFsc2UsImV4cCI6MTc3MTYwMjY2MCwibmJmIjoxNzcxNjAyMzYwLCJpYXQiOjE3NzE2MDIzNjAsImF1dGhfc3RhdHVzIjoiTk9ORSIsIm10bHNfYXV0aCI6eyJjZXJ0X2lzc3Vlcl9kbiI6IiIsImNlcnRfc2VyaWFsIjoiIiwiY2VydF9pc3N1ZXJfc2tpIjoiIiwiY2VydF9wcmVzZW50ZWQiOmZhbHNlLCJjb21tb25fbmFtZSI6IiIsImF1dGhfc3RhdHVzIjoiTk9ORSJ9LCJyZWFsX2NvdW50cnkiOiJJTiIsImFwcF9zZXNzaW9uX2hhc2giOiJjMjZlNzhhNjc4MGQ1NmI4ZjkyYzVkZTJlMWRlOTFmMzFiZGNmODhhNmYyNTI3MGE3ZmEwOWRhMzViMWFhMWI2In0.Z9eqt1CCo6tZtnriwMoqyd-mw8O4G7jfshS29JnX2fvGEHw6Hv32GWtObv9uJNirOQ5kazu-WXGlsGz4D7WKdXsgQch8dmox5C3GbOxBJ4p--DbbYLMiSAVH1CCoULOFRUMc1qsmRL2dB7vV5y64hjwo69uTOC5KIEwusGzRF87IHHvJRpoAiYPb0R3hFSXopfhxsfR45YKHNxhsot6Ryzl-S7dbCsCH_5pegVfK6Q80fI06krQUZPsHdspgFAmmZxGGG0aiMaNeAjz3sBZP7z8G0d38PldhJw9OhR6_Ds-rUdKLKAGvLCu2eBQmcreeeGTYfbt7XYW9lTvs4v23kw&redirect_url=%2F",
+      "redirect_chain": [
+        "https://dev.owasp.org",
+        "https://owasp.cloudflareaccess.com/cdn-cgi/access/login/dev.owasp.org?kid=b4d70d666db74010a4fcb18dca8eb2cc1ae027704aef55f577d54e9591df9f6a&meta=eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImtpZCI6ImRkNjlkNWNlZjRjMWZhY2QyYzQ3NzVkNDY1YTg0OTU2ZWE2YjE3YjdkODMwYTE0ODRkN2MzOTk3MzA5NzQyZjUifQ.eyJ0eXBlIjoibWV0YSIsImF1ZCI6ImI0ZDcwZDY2NmRiNzQwMTBhNGZjYjE4ZGNhOGViMmNjMWFlMDI3NzA0YWVmNTVmNTc3ZDU0ZTk1OTFkZjlmNmEiLCJob3N0bmFtZSI6ImRldi5vd2FzcC5vcmciLCJyZWRpcmVjdF91cmwiOiIvIiwic2VydmljZV90b2tlbl9zdGF0dXMiOmZhbHNlLCJpc193YXJwIjpmYWxzZSwiaXNfZ2F0ZXdheSI6ZmFsc2UsImV4cCI6MTc3MTYwMjY2MCwibmJmIjoxNzcxNjAyMzYwLCJpYXQiOjE3NzE2MDIzNjAsImF1dGhfc3RhdHVzIjoiTk9ORSIsIm10bHNfYXV0aCI6eyJjZXJ0X2lzc3Vlcl9kbiI6IiIsImNlcnRfc2VyaWFsIjoiIiwiY2VydF9pc3N1ZXJfc2tpIjoiIiwiY2VydF9wcmVzZW50ZWQiOmZhbHNlLCJjb21tb25fbmFtZSI6IiIsImF1dGhfc3RhdHVzIjoiTk9ORSJ9LCJyZWFsX2NvdW50cnkiOiJJTiIsImFwcF9zZXNzaW9uX2hhc2giOiJjMjZlNzhhNjc4MGQ1NmI4ZjkyYzVkZTJlMWRlOTFmMzFiZGNmODhhNmYyNTI3MGE3ZmEwOWRhMzViMWFhMWI2In0.Z9eqt1CCo6tZtnriwMoqyd-mw8O4G7jfshS29JnX2fvGEHw6Hv32GWtObv9uJNirOQ5kazu-WXGlsGz4D7WKdXsgQch8dmox5C3GbOxBJ4p--DbbYLMiSAVH1CCoULOFRUMc1qsmRL2dB7vV5y64hjwo69uTOC5KIEwusGzRF87IHHvJRpoAiYPb0R3hFSXopfhxsfR45YKHNxhsot6Ryzl-S7dbCsCH_5pegVfK6Q80fI06krQUZPsHdspgFAmmZxGGG0aiMaNeAjz3sBZP7z8G0d38PldhJw9OhR6_Ds-rUdKLKAGvLCu2eBQmcreeeGTYfbt7XYW9lTvs4v23kw&redirect_url=%2F"
+      ],
+      "resolved_ips": [
+        "2606:4700:8d77:f23a:8cd7:a5b:7511:414f"
+      ],
+      "content_type": "",
+      "confidence": "medium",
+      "notes": "redirected_to_other_subdomain"
+    },
+    {
+      "subdomain": "docs.owasp.org",
+      "status": 302,
+      "scheme": "https",
+      "final_url": "https://docs.owasp.org/en/latest/",
+      "redirect_chain": [
+        "https://docs.owasp.org",
+        "https://docs.owasp.org/en/latest/"
+      ],
+      "resolved_ips": [
+        "104.16.253.120",
+        "104.16.254.120",
+        "2606:4700:8d72:8e53:33d7:a5e:6810:fd78"
+      ],
+      "content_type": "text/html; charset=utf-8",
+      "confidence": "medium",
+      "notes": ""
+    },
+    {
+      "subdomain": "gapps.owasp.org",
+      "status": 301,
+      "scheme": "http",
+      "final_url": "https://gapps.owasp.org/",
+      "redirect_chain": [
+        "http://gapps.owasp.org",
+        "https://gapps.owasp.org/"
+      ],
+      "resolved_ips": [
+        "104.20.44.163",
+        "172.66.157.115",
+        "2606:4700:8dd7:f23a:8cca:0:7511:414f"
+      ],
+      "content_type": "",
+      "confidence": "medium",
+      "notes": ""
+    },
+    {
+      "subdomain": "giving.owasp.org",
+      "status": 200,
+      "scheme": "https",
+      "final_url": "https://giving.owasp.org",
+      "redirect_chain": [],
+      "resolved_ips": [
+        "52.26.142.246",
+        "52.33.193.40",
+        "64:ff9b::341a:8ef6",
+        "64:ff9b::3421:c128"
+      ],
+      "content_type": "text/html; charset=utf-8",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "subdomain": "groups.owasp.org",
+      "status": 301,
+      "scheme": "http",
+      "final_url": "https://groups.owasp.org/",
+      "redirect_chain": [
+        "http://groups.owasp.org",
+        "https://groups.owasp.org/"
+      ],
+      "resolved_ips": [
+        "104.20.44.163",
+        "172.66.157.115"
+      ],
+      "content_type": "",
+      "confidence": "medium",
+      "notes": ""
+    },
+    {
+      "subdomain": "kerala.owasp.org",
+      "status": 200,
+      "scheme": "https",
+      "final_url": "https://kerala.owasp.org",
+      "redirect_chain": [],
+      "resolved_ips": [
+        "104.20.44.163",
+        "172.66.157.115",
+        "2606:4700:8ca7:f23a:8cc5:a5c:7511:414f"
+      ],
+      "content_type": "text/html; charset=utf-8",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "subdomain": "lightning.owasp.org",
+      "status": 200,
+      "scheme": "https",
+      "final_url": "https://lightning.owasp.org",
+      "redirect_chain": [],
+      "resolved_ips": [
+        "104.20.44.163",
+        "172.66.157.115",
+        "2606:4700:8d97:f23a:8ca5:0:7511:414f"
+      ],
+      "content_type": "text/html; charset=utf-8",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "subdomain": "mail.owasp.org",
+      "status": 301,
+      "scheme": "http",
+      "final_url": "https://mail.owasp.org/",
+      "redirect_chain": [
+        "http://mail.owasp.org",
+        "https://mail.owasp.org/"
+      ],
+      "resolved_ips": [
+        "104.20.44.163",
+        "172.66.157.115"
+      ],
+      "content_type": "",
+      "confidence": "medium",
+      "notes": ""
+    },
+    {
+      "subdomain": "mas.owasp.org",
+      "status": 200,
+      "scheme": "https",
+      "final_url": "https://mas.owasp.org",
+      "redirect_chain": [],
+      "resolved_ips": [
+        "104.20.44.163",
+        "172.66.157.115",
+        "2606:4700:8d77:f23a:8c42:a5e:7511:414f"
+      ],
+      "content_type": "text/html; charset=utf-8",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "subdomain": "members.owasp.org",
+      "status": 301,
+      "scheme": "https",
+      "final_url": "https://owasp.glueup.com",
+      "redirect_chain": [
+        "https://members.owasp.org",
+        "https://owasp.glueup.com"
+      ],
+      "resolved_ips": [
+        "104.20.44.163",
+        "172.66.157.115",
+        "2606:4700:8ca7:f23a:8cd7:a5c:7511:414f"
+      ],
+      "content_type": "",
+      "confidence": "medium",
+      "notes": "redirected_to_other_subdomain"
+    },
+    {
+      "subdomain": "nest.owasp.org",
+      "status": 200,
+      "scheme": "https",
+      "final_url": "https://nest.owasp.org",
+      "redirect_chain": [],
+      "resolved_ips": [
+        "104.20.44.163",
+        "172.66.157.115",
+        "2606:4700:8d77:f23a:8ca5:0:7511:414f"
+      ],
+      "content_type": "text/html; charset=utf-8",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "subdomain": "ot.owasp.org",
+      "status": 200,
+      "scheme": "https",
+      "final_url": "https://ot.owasp.org",
+      "redirect_chain": [],
+      "resolved_ips": [
+        "104.20.44.163",
+        "172.66.157.115",
+        "2606:4700:9b07:f23a:8c42:0:7511:414f"
+      ],
+      "content_type": "text/html; charset=utf-8",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "subdomain": "policy.owasp.org",
+      "status": 200,
+      "scheme": "https",
+      "final_url": "https://policy.owasp.org",
+      "redirect_chain": [],
+      "resolved_ips": [
+        "104.20.44.163",
+        "172.66.157.115",
+        "2606:4700:8d77:f23a:8cd7:a5b:7511:414f"
+      ],
+      "content_type": "text/html; charset=utf-8",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "subdomain": "scs.owasp.org",
+      "status": 200,
+      "scheme": "https",
+      "final_url": "https://scs.owasp.org",
+      "redirect_chain": [],
+      "resolved_ips": [
+        "104.20.44.163",
+        "172.66.157.115",
+        "2606:4700:8d77:f23a:8cc5:a5b:7511:414f"
+      ],
+      "content_type": "text/html; charset=utf-8",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "subdomain": "sl.owasp.org",
+      "status": 301,
+      "scheme": "http",
+      "final_url": "https://sl.owasp.org/",
+      "redirect_chain": [
+        "http://sl.owasp.org",
+        "https://sl.owasp.org/"
+      ],
+      "resolved_ips": [
+        "104.20.44.163",
+        "172.66.157.115",
+        "2606:4700:9a97:f23a:8cca:0:7511:414f"
+      ],
+      "content_type": "",
+      "confidence": "medium",
+      "notes": ""
+    },
+    {
+      "subdomain": "support.owasp.org",
+      "status": 302,
+      "scheme": "https",
+      "final_url": "https://support.docs.owasp.org/wiki",
+      "redirect_chain": [
+        "https://support.owasp.org",
+        "https://support.docs.owasp.org/",
+        "https://support.docs.owasp.org/wiki"
+      ],
+      "resolved_ips": [
+        "18.172.64.46",
+        "18.172.64.102",
+        "18.172.64.70",
+        "18.172.64.73",
+        "64:ff9b::12ac:4046",
+        "64:ff9b::12ac:4066",
+        "64:ff9b::12ac:4049",
+        "64:ff9b::12ac:402e"
+      ],
+      "content_type": "",
+      "confidence": "medium",
+      "notes": "redirected_to_other_subdomain"
+    },
+    {
+      "subdomain": "training.owasp.org",
+      "status": 200,
+      "scheme": "https",
+      "final_url": "https://training.owasp.org",
+      "redirect_chain": [],
+      "resolved_ips": [
+        "104.20.44.163",
+        "172.66.157.115",
+        "2606:4700:9c67:f23a:8c43:0:7511:414f"
+      ],
+      "content_type": "text/html; charset=utf-8",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "subdomain": "videos.owasp.org",
+      "status": 200,
+      "scheme": "https",
+      "final_url": "https://videos.owasp.org",
+      "redirect_chain": [],
+      "resolved_ips": [
+        "104.20.44.163",
+        "172.66.157.115",
+        "2606:4700:8d77:f23a:8c9e:a5b:7511:414f"
+      ],
+      "content_type": "text/html; charset=utf-8",
+      "confidence": "high",
+      "notes": ""
+    },
+    {
+      "subdomain": "www.owasp.org",
+      "status": 301,
+      "scheme": "https",
+      "final_url": "https://owasp.org/",
+      "redirect_chain": [
+        "https://www.owasp.org",
+        "https://owasp.org/"
+      ],
+      "resolved_ips": [
+        "104.20.44.163",
+        "172.66.157.115",
+        "2606:4700:8d97:f23a:8ca5:0:7511:414f"
+      ],
+      "content_type": "text/html",
+      "confidence": "medium",
+      "notes": "redirected_to_other_subdomain"
+    },
+    {
+      "subdomain": "www2.owasp.org",
+      "status": 301,
+      "scheme": "https",
+      "final_url": "https://owasp.org",
+      "redirect_chain": [
+        "https://www2.owasp.org",
+        "https://owasp.org"
+      ],
+      "resolved_ips": [
+        "104.20.44.163",
+        "172.66.157.115",
+        "2606:4700:8d77:f23a:8cc5:a5b:7511:414f"
+      ],
+      "content_type": "",
+      "confidence": "medium",
+      "notes": "redirected_to_other_subdomain"
+    }
+  ]
+}

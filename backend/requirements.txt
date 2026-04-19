@@ -1,0 +1,31 @@
+# Backend Requirements
+# Python 3.9+
+
+# FastAPI Framework
+fastapi==0.109.0
+uvicorn[standard]==0.27.0
+
+# Async HTTP Client with HTTP/2 support
+httpx[http2]==0.26.0
+
+# Data Validation
+pydantic==2.5.3
+
+# ASGI Server
+uvicorn==0.27.0
+
+# Python Standard Type Hints
+typing-extensions==4.9.0
+
+# Environment variables
+python-dotenv==1.0.0
+
+# Async DNS resolution
+aiodns==3.1.1
+
+# SSE streaming support
+sse-starlette==1.8.2
+
+# Testing
+pytest==8.0.0
+pytest-asyncio==0.23.4

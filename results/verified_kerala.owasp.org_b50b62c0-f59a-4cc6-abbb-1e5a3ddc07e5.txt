@@ -1,0 +1,9 @@
+https://kerala.owasp.org/humans.txt 200 Metadata File Exposed
+https://kerala.owasp.org/sitemap.xml 200 Sitemap Exposed
+https://kerala.owasp.org/sitemap.xml 200 Sitemap Exposed
+https://kerala.owasp.org/.gitignore 200 Source/Config Exposure
+https://kerala.owasp.org/LICENSE 200 License Exposed
+https://kerala.owasp.org/Makefile 200 Build Script Exposure
+https://kerala.owasp.org/robots.txt 200 Robots File Exposed
+https://kerala.owasp.org/secret 200 Secret Page Exposed
+https://kerala.owasp.org/hidden 200 Hidden Endpoint Accessible
